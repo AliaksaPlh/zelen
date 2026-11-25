@@ -1,0 +1,183 @@
+[
+  {
+    "id": "prd_01",
+    "slug": "polevye-romashki",
+    "title": "Полевые ромашки",
+    "description": "Небольшой букет ромашек для дома или короткого визита.",
+    "price": 6500,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/polevye-romashki.png",
+        "alt": "Букет полевых ромашек"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "ромашки, зелень"
+  },
+  {
+    "id": "prd_02",
+    "slug": "tyulpany",
+    "title": "Тюльпаны",
+    "description": "Пятнадцать весенних тюльпанов, собранных в плотный букет.",
+    "price": 12000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/tyulpany.png",
+        "alt": "Букет из пятнадцати тюльпанов"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "тюльпаны"
+  },
+  {
+    "id": "prd_03",
+    "slug": "kustovye-rozy",
+    "title": "Кустовые розы",
+    "description": "Пышный букет кустовых роз в спокойных тонах.",
+    "price": 17500,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "150-200",
+    "images": [
+      {
+        "src": "/catalog/kustovye-rozy.png",
+        "alt": "Букет кустовых роз"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "кустовые розы, эвкалипт"
+  },
+  {
+    "id": "prd_04",
+    "slug": "piony",
+    "title": "Пионы",
+    "description": "Сезонные пионы. Сейчас этого букета нет в наличии.",
+    "price": 23000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "200-250",
+    "images": [
+      {
+        "src": "/catalog/piony.png",
+        "alt": "Букет сезонных пионов"
+      }
+    ],
+    "isAvailable": false,
+    "composition": "пионы"
+  },
+  {
+    "id": "prd_05",
+    "slug": "sadovyy-miks",
+    "title": "Садовый микс",
+    "description": "Сборный букет из сезонных садовых цветов.",
+    "price": 29000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "250-350",
+    "images": [
+      {
+        "src": "/catalog/sadovyy-miks.png",
+        "alt": "Сборный садовый букет"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "сезонные цветы, зелень"
+  },
+  {
+    "id": "prd_06",
+    "slug": "avtorskiy-buket",
+    "title": "Авторский букет",
+    "description": "Крупный букет, который собираем под конкретный повод.",
+    "price": 42000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "350-plus",
+    "images": [
+      {
+        "src": "/catalog/avtorskiy-buket.png",
+        "alt": "Крупный авторский букет"
+      },
+      {
+        "src": "/catalog/avtorskiy-buket-2.png",
+        "alt": "Авторский букет, вид сверху"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "сезонные цветы, зелень, сухоцветы"
+  },
+  {
+    "id": "prd_07",
+    "slug": "podarochnyy-nabor",
+    "title": "Подарочный набор",
+    "description": "Небольшая коробка к букету: свеча и открытка внутри.",
+    "price": 8500,
+    "currency": "BYN",
+    "category": "gift",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/podarochnyy-nabor.png",
+        "alt": "Подарочный набор со свечой и открыткой"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "свеча, открытка"
+  },
+  {
+    "id": "prd_08",
+    "slug": "aromaticheskaya-svecha",
+    "title": "Ароматическая свеча",
+    "description": "Свеча для дома. Её можно добавить к букету или подарить отдельно.",
+    "price": 4500,
+    "currency": "BYN",
+    "category": "gift",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/aromaticheskaya-svecha.png",
+        "alt": "Ароматическая свеча"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_09",
+    "slug": "otkrytka-s-tsvetami",
+    "title": "Открытка с цветами",
+    "description": "Открытка, которую можно вложить в заказ.",
+    "price": 1200,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-s-tsvetami.png",
+        "alt": "Открытка с изображением цветов"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_10",
+    "slug": "otkrytka-s-prazdnikom",
+    "title": "Открытка «С праздником»",
+    "description": "Короткая праздничная открытка к букету.",
+    "price": 800,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-s-prazdnikom.png",
+        "alt": "Праздничная открытка"
+      }
+    ],
+    "isAvailable": true
+  }
+]

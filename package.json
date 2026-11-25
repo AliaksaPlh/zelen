@@ -1,0 +1,24 @@
+{
+  "name": "zelen",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @zelen/web",
+    "build": "npm run build -w @zelen/web",
+    "start": "npm run start -w @zelen/web",
+    "lint": "npm run lint -w @zelen/web",
+    "typecheck": "npm run typecheck -w @zelen/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+/* Colors sampled from assets: story background, logo, storefront sign. */
+@theme {
+  --color-background: #fcecf8;
+  --color-ink: #5c2243;
+  --color-brand-green: #006a00;
+  --color-brand-lime: #cde300;
+  --color-brand-purple: #9c4b8e;
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+  --spacing-section: clamp(3rem, 6vw, 4.5rem);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  a {
+    color: var(--color-brand-purple);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-brand-green);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-purple);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-lime);
+    color: var(--color-brand-green);
+  }
+}
