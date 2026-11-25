@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteNav } from '@/components/layout/site-nav';
-
-// Placeholder until the cart store exists.
-const cartItemCount = 0;
+import { CartLink } from '@/components/layout/cart-link';
+import { HeartIcon } from '@/components/ui/heart-icon';
 
 export function SiteHeader() {
   return (
@@ -25,35 +24,15 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-1">
           <SiteNav />
           <Link
-            href="/cart"
-            aria-label={`Корзина, ${cartItemCount} товаров`}
-            className="text-ink hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
+            href="/favorites"
+            aria-label="Избранное"
+            className="text-brand-purple hover:text-brand-purple inline-flex size-11 items-center justify-center no-underline"
           >
-            <CartIcon />
-            <span className="bg-brand-purple text-background rounded-pill absolute top-1 right-0 inline-flex h-4 min-w-4 items-center justify-center px-1 text-[0.65rem] leading-none">
-              {cartItemCount}
-            </span>
+            <HeartIcon />
           </Link>
+          <CartLink />
         </div>
       </div>
     </header>
-  );
-}
-
-function CartIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="size-6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6 7h12l-1 13H7L6 7z" />
-      <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-    </svg>
   );
 }
