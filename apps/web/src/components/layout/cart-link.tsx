@@ -1,11 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { CartDrawer } from '@/features/cart/cart-drawer';
 import { selectTotalQuantity, useCartStore } from '@/stores/cart';
 
 export function CartLink() {
   const [hydrated, setHydrated] = useState(false);
+  const [open, setOpen] = useState(false);
   const quantity = useCartStore(selectTotalQuantity);
 
   useEffect(() => {
@@ -18,17 +20,37 @@ export function CartLink() {
 
   const count = hydrated ? quantity : 0;
 
+  function onClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    event.preventDefault();
+    setOpen(true);
+  }
+
   return (
-    <Link
-      href="/cart"
-      aria-label={cartLabel(count)}
-      className="text-ink hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
-    >
-      <CartIcon />
-      <span className="bg-brand-purple text-background rounded-pill absolute top-1 right-0 inline-flex h-4 min-w-4 items-center justify-center px-1 text-[0.65rem] leading-none">
-        {count}
-      </span>
-    </Link>
+    <>
+      <Link
+        href="/cart"
+        aria-label={hydrated ? cartLabel(count) : 'Корзина'}
+        className="pressable text-ink hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
+        onClick={onClick}
+      >
+        <CartIcon />
+        <span
+          className={`bg-brand-purple text-background rounded-pill absolute top-1 right-0 inline-flex h-4 min-w-4 items-center justify-center px-1 text-[0.65rem] leading-none ${hydrated ? '' : 'invisible'}`}
+        >
+          {count}
+        </span>
+      </Link>
+      <CartDrawer open={open} onClose={() => setOpen(false)} />
+    </>
   );
 }
 

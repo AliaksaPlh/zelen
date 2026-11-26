@@ -258,7 +258,7 @@ function FilterChip({
         window.history.pushState(null, '', href);
       }}
       className={[
-        'rounded-pill inline-flex min-h-11 items-center border px-4 text-sm font-medium no-underline',
+        'pressable rounded-pill inline-flex min-h-11 items-center border px-4 text-sm font-medium no-underline',
         pressed
           ? 'border-brand-purple bg-brand-purple text-background hover:text-background'
           : 'border-brand-purple/40 text-ink hover:border-brand-purple hover:text-brand-purple',

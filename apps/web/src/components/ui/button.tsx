@@ -28,7 +28,7 @@ type ButtonAsLink = CommonProps &
 
 function buttonClassName(variant: Variant, className?: string) {
   return [
-    'inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill px-5 font-medium no-underline',
+    'pressable inline-flex min-h-11 min-w-11 items-center justify-center rounded-pill px-5 font-medium no-underline',
     variantClass[variant],
     className,
   ]

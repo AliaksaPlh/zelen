@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { SiteNav } from '@/components/layout/site-nav';
 import { CartLink } from '@/components/layout/cart-link';
-import { HeartIcon } from '@/components/ui/heart-icon';
+import { FavoritesLink } from '@/components/layout/favorites-link';
+import { SiteNav } from '@/components/layout/site-nav';
 
 export function SiteHeader() {
   return (
@@ -23,13 +23,7 @@ export function SiteHeader() {
         </Link>
         <div className="ml-auto flex items-center gap-1">
           <SiteNav />
-          <Link
-            href="/favorites"
-            aria-label="Избранное"
-            className="text-brand-purple hover:text-brand-purple inline-flex size-11 items-center justify-center no-underline"
-          >
-            <HeartIcon />
-          </Link>
+          <FavoritesLink />
           <CartLink />
         </div>
       </div>

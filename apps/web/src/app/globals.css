@@ -59,4 +59,95 @@
     background-color: var(--color-brand-lime);
     color: var(--color-brand-green);
   }
+
+  a,
+  button,
+  summary,
+  ::before,
+  ::after,
+  ::backdrop {
+    transition-property:
+      color, background-color, border-color, outline-color,
+      text-decoration-color, opacity, transform, scale, box-shadow, fill, stroke;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  button:active:not(:disabled),
+  .pressable:active:not([aria-disabled='true']) {
+    scale: 0.96;
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button,
+    summary,
+    ::before,
+    ::after,
+    ::backdrop {
+      transition: none;
+    }
+
+    button:active:not(:disabled),
+    .pressable:active:not([aria-disabled='true']) {
+      scale: none;
+    }
+  }
+}
+
+/* Cart drawer slides in from the right and is a bit narrower than half the page. */
+dialog.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+  transform: translateX(100%);
+  transition:
+    transform 300ms ease-out,
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+}
+
+@media (min-width: 48rem) {
+  dialog.cart-drawer {
+    width: 40vw;
+    border-left: 1px solid
+      color-mix(in srgb, var(--color-brand-purple) 20%, transparent);
+  }
+}
+
+dialog.cart-drawer[open] {
+  right: 0;
+  left: auto;
+  max-width: none;
+  max-height: none;
+  transform: translateX(0);
+}
+
+@starting-style {
+  dialog.cart-drawer[open] {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cart-drawer {
+    transition: none;
+  }
 }

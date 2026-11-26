@@ -11,6 +11,7 @@ import {
   getFavoriteIdsSnapshot,
   getServerFavoriteIds,
   subscribeToFavorites,
+  writeFavoriteIds,
 } from '@/features/catalog/favorites-storage';
 
 export function FavoritesList() {
@@ -44,12 +45,17 @@ export function FavoritesList() {
         <Button variant="secondary" onClick={() => void query.refetch()}>
           Повторить
         </Button>
+        <ClearFavoritesButton />
       </div>
     );
   }
 
   if (query.isPending || !query.data) {
-    return <p className="mt-4">Загружаем избранное.</p>;
+    return (
+      <div className="mt-4 flex flex-col items-start gap-6">
+        <p>Загружаем избранное.</p>
+      </div>
+    );
   }
 
   const byId = new Map(query.data.map((product) => [product.id, product]));
@@ -63,41 +69,57 @@ export function FavoritesList() {
       <div className="mt-4 flex flex-col items-start gap-6">
         <p>В избранном пока пусто.</p>
         <Button href="/catalog">Смотреть букеты</Button>
+        <ClearFavoritesButton />
       </div>
     );
   }
 
   return (
-    <ul className="mt-6 flex flex-col gap-4">
-      {products.map((product) => {
-        const image = product.images[0];
-        return (
-          <li key={product.id}>
-            <Link
-              href={`/catalog/${product.slug}`}
-              className="hover:text-brand-green flex items-center gap-4 no-underline"
-            >
-              <div className="bg-brand-purple/10 rounded-card relative size-20 shrink-0 overflow-hidden">
-                {image ? (
-                  <Image
-                    src={image.src}
-                    alt=""
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                ) : null}
-              </div>
-              <span className="flex min-w-0 flex-col gap-1">
-                <span className="font-display text-lg leading-tight font-semibold">
-                  {product.title}
+    <div className="mt-6 flex flex-col items-start gap-6">
+      <ul className="flex w-full flex-col gap-4">
+        {products.map((product) => {
+          const image = product.images[0];
+          return (
+            <li key={product.id}>
+              <Link
+                href={`/catalog/${product.slug}`}
+                className="hover:text-brand-green flex items-center gap-4 no-underline"
+              >
+                <div className="bg-brand-purple/10 rounded-card relative size-20 shrink-0 overflow-hidden">
+                  {image ? (
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  ) : null}
+                </div>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="font-display text-lg leading-tight font-semibold">
+                    {product.title}
+                  </span>
+                  <Price kopecks={product.price} />
                 </span>
-                <Price kopecks={product.price} />
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <ClearFavoritesButton />
+    </div>
+  );
+}
+
+function ClearFavoritesButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => writeFavoriteIds([])}
+      className="text-ink/55 hover:text-brand-purple decoration-ink/30 self-center text-sm underline underline-offset-4"
+    >
+      Очистить
+    </button>
   );
 }

@@ -17,6 +17,7 @@ export function ProductPreview({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const severalPhotos = product.images.length > 1;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -28,13 +29,13 @@ export function ProductPreview({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="bg-background text-ink rounded-card backdrop:bg-ink/40 m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100%-2rem))] overflow-hidden border-0 p-0"
+      className="bg-background text-ink rounded-card backdrop:bg-ink/40 m-auto max-h-[calc(100dvh-2rem)] w-max max-w-[calc(100%-2rem)] overflow-hidden border-0 p-0 md:max-h-[calc(100dvh-4rem)]"
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
+      <div className="flex max-h-[calc(100dvh-2rem)] flex-col md:max-h-[calc(100dvh-4rem)]">
         <div className="flex justify-end px-3 pt-3">
           <button
             type="button"
@@ -45,17 +46,23 @@ export function ProductPreview({
             <CloseIcon />
           </button>
         </div>
-        <div className="flex flex-col gap-4 px-5 pb-5">
+        <div className="flex w-[min(calc(52vh*0.8+2.5rem),calc(100vw-2rem))] flex-col gap-4 px-5 pb-5">
           {product.images.length > 0 ? (
-            <ul className="flex max-h-[46vh] flex-col gap-3 overflow-y-auto">
+            <ul
+              className={
+                severalPhotos
+                  ? 'mx-auto flex max-h-[min(52vh,calc((100vw-4.5rem)*1.25))] w-max flex-col gap-3 overflow-y-auto'
+                  : 'mx-auto flex w-max flex-col'
+              }
+            >
               {product.images.map((image) => (
                 <li key={image.src}>
-                  <div className="bg-brand-purple/10 rounded-card relative aspect-[4/5] overflow-hidden">
+                  <div className="bg-brand-purple/10 rounded-card relative aspect-[4/5] w-[min(calc(52vh*0.8),calc(100vw-4.5rem))] overflow-hidden">
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
-                      sizes="(min-width: 32rem) 32rem, 100vw"
+                      sizes="(min-width: 48rem) 420px, 90vw"
                       className="object-cover"
                     />
                   </div>
@@ -65,11 +72,11 @@ export function ProductPreview({
           ) : null}
           <h2
             id={titleId}
-            className="font-display text-2xl leading-tight font-semibold"
+            className="font-display text-2xl leading-tight font-semibold md:text-3xl"
           >
             {product.title}
           </h2>
-          <Price kopecks={product.price} className="text-xl" />
+          <Price kopecks={product.price} className="text-xl md:text-2xl" />
           <div className="flex flex-wrap items-center gap-3">
             <FavoriteButton productId={product.id} />
             <AddToCartButton product={product} />

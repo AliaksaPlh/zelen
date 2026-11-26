@@ -45,20 +45,21 @@ export const useCartStore = create<CartState>()(
           items: state.items.filter((line) => line.productId !== productId),
         })),
       setQuantity: (productId, quantity) =>
-        set((state) => ({
-          items:
-            quantity < 1
-              ? state.items.filter((line) => line.productId !== productId)
-              : state.items.map((line) =>
-                  line.productId === productId ? { ...line, quantity } : line,
-                ),
-        })),
+        set((state) => {
+          if (!Number.isInteger(quantity) || quantity < 1) return state;
+          return {
+            items: state.items.map((line) =>
+              line.productId === productId ? { ...line, quantity } : line,
+            ),
+          };
+        }),
       clear: () => set({ items: [] }),
     }),
     {
       name: 'zelen-cart',
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
+      partialize: (state) => ({ items: state.items }),
     },
   ),
 );
