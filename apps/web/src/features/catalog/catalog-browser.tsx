@@ -2,10 +2,24 @@
 
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { Suspense, useMemo, useState, type ReactNode } from 'react';
+import { m } from 'motion/react';
+import {
+  Suspense,
+  useMemo,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { useSearchParams } from 'next/navigation';
 import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
+import {
+  StarIcon,
+  BouquetIcon,
+  GiftIcon,
+  GridIcon,
+  PostcardIcon,
+} from '@/components/ui/line-icons';
 import { ProductCard } from '@/features/catalog/product-card';
 import { ProductPreview } from '@/features/catalog/product-preview';
 import {
@@ -21,9 +35,19 @@ import {
 } from '@/shared/schemas/catalog-filters';
 import type {
   Product,
+  ProductCategory,
   ProductList,
   ProductListFilters,
 } from '@/shared/schemas/product';
+
+const categoryIcons: Record<ProductCategory, typeof BouquetIcon> = {
+  mono: BouquetIcon,
+  author: StarIcon,
+  gift: GiftIcon,
+  postcard: PostcardIcon,
+};
+
+const highlight = { type: 'spring', stiffness: 420, damping: 34 } as const;
 
 // The page passes the server list. This module refines it in the browser:
 // chips update the URL without a navigation, and TanStack Query refetches.
@@ -120,56 +144,65 @@ function CatalogView({
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-6">
+      <div className="border-brand-purple/15 rounded-card flex flex-col gap-6 border bg-white/50 p-4 sm:p-5">
         <FilterGroup legend="Тип">
-          <FilterChip
-            href={catalogHref(
-              catalogFilters({ priceRange: filters.priceRange }),
-            )}
-            pressed={filters.category === undefined}
-            clientFilters={clientFilters}
-          >
-            Все
-          </FilterChip>
-          {categoryFilters.map((filter) => (
-            <FilterChip
-              key={filter.value}
+          <div className="flex flex-wrap gap-2">
+            <TypeFilter
               href={catalogHref(
-                catalogFilters({
-                  category: filter.value,
-                  priceRange: filters.priceRange,
-                }),
+                catalogFilters({ priceRange: filters.priceRange }),
               )}
-              pressed={filters.category === filter.value}
+              pressed={filters.category === undefined}
               clientFilters={clientFilters}
+              icon={<GridIcon className="size-5" />}
             >
-              {filter.label}
-            </FilterChip>
-          ))}
+              Все
+            </TypeFilter>
+            {categoryFilters.map((filter) => {
+              const Icon = categoryIcons[filter.value];
+              return (
+                <TypeFilter
+                  key={filter.value}
+                  href={catalogHref(
+                    catalogFilters({
+                      category: filter.value,
+                      priceRange: filters.priceRange,
+                    }),
+                  )}
+                  pressed={filters.category === filter.value}
+                  clientFilters={clientFilters}
+                  icon={<Icon className="size-5" />}
+                >
+                  {filter.label}
+                </TypeFilter>
+              );
+            })}
+          </div>
         </FilterGroup>
-        <FilterGroup legend="Цена">
-          <FilterChip
-            href={catalogHref(catalogFilters({ category: filters.category }))}
-            pressed={filters.priceRange === undefined}
-            clientFilters={clientFilters}
-          >
-            Все
-          </FilterChip>
-          {priceRangeFilters.map((filter) => (
-            <FilterChip
-              key={filter.value}
-              href={catalogHref(
-                catalogFilters({
-                  category: filters.category,
-                  priceRange: filter.value,
-                }),
-              )}
-              pressed={filters.priceRange === filter.value}
+        <FilterGroup legend="Цена" hint="Br">
+          <div className="bg-brand-purple/5 flex flex-wrap gap-1.5 rounded-[1.25rem] p-1.5">
+            <PriceFilter
+              href={catalogHref(catalogFilters({ category: filters.category }))}
+              pressed={filters.priceRange === undefined}
               clientFilters={clientFilters}
             >
-              {filter.label} Br
-            </FilterChip>
-          ))}
+              Все
+            </PriceFilter>
+            {priceRangeFilters.map((filter) => (
+              <PriceFilter
+                key={filter.value}
+                href={catalogHref(
+                  catalogFilters({
+                    category: filters.category,
+                    priceRange: filter.value,
+                  }),
+                )}
+                pressed={filters.priceRange === filter.value}
+                clientFilters={clientFilters}
+              >
+                {filter.label}
+              </PriceFilter>
+            ))}
+          </div>
         </FilterGroup>
       </div>
 
@@ -219,20 +252,71 @@ function CatalogView({
 
 function FilterGroup({
   legend,
+  hint,
   children,
 }: {
   legend: string;
+  hint?: string;
   children: ReactNode;
 }) {
   return (
-    <fieldset className="m-0 flex w-full min-w-0 flex-col gap-2 border-0 p-0">
-      <legend className="p-0 font-medium">{legend}</legend>
-      <div className="flex flex-wrap gap-2">{children}</div>
+    <fieldset className="m-0 flex w-full min-w-0 flex-col gap-3 border-0 p-0">
+      <legend className="text-brand-purple p-0 font-sans text-xs font-semibold tracking-[0.2em] uppercase">
+        {legend}
+        {hint ? (
+          <span className="text-ink/45 ml-2 font-medium tracking-normal normal-case">
+            {hint}
+          </span>
+        ) : null}
+      </legend>
+      {children}
     </fieldset>
   );
 }
 
-function FilterChip({
+function TypeFilter({
+  href,
+  pressed,
+  clientFilters,
+  icon,
+  children,
+}: {
+  href: string;
+  pressed: boolean;
+  clientFilters: boolean;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      aria-current={pressed ? 'true' : undefined}
+      onClick={selectFilter(href, pressed, clientFilters)}
+      className="group/tile border-brand-purple/20 rounded-card hover:border-brand-purple/50 text-ink hover:text-ink relative isolate flex min-h-16 w-[calc(50%-0.25rem)] items-center gap-3 border bg-white/70 px-3 py-2 no-underline transition-[border-color,translate] duration-300 motion-safe:hover:-translate-y-0.5 sm:w-auto"
+    >
+      {pressed ? (
+        <m.span
+          layoutId="catalog-type"
+          aria-hidden="true"
+          className="bg-brand-purple/10 ring-brand-purple rounded-card absolute inset-0 -z-10 ring-2"
+          transition={highlight}
+        />
+      ) : null}
+      <span
+        className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-[background-color,color,rotate] duration-300 ${
+          pressed
+            ? 'bg-brand-purple text-background motion-safe:-rotate-8'
+            : 'bg-brand-lime/50 text-brand-green'
+        }`}
+      >
+        {icon}
+      </span>
+      <span className="leading-tight font-medium">{children}</span>
+    </a>
+  );
+}
+
+function PriceFilter({
   href,
   pressed,
   clientFilters,
@@ -247,20 +331,31 @@ function FilterChip({
     <a
       href={href}
       aria-current={pressed ? 'true' : undefined}
-      onClick={(event) => {
-        if (!clientFilters || isModifiedClick(event)) return;
-        event.preventDefault();
-        if (pressed) return;
-        window.history.pushState(null, '', href);
-      }}
-      className={[
-        'pressable rounded-pill inline-flex min-h-11 items-center border px-4 text-sm font-medium no-underline',
+      onClick={selectFilter(href, pressed, clientFilters)}
+      className={`rounded-pill relative isolate inline-flex min-h-11 items-center px-4 text-sm font-medium no-underline ${
         pressed
-          ? 'border-brand-purple bg-brand-purple text-background hover:text-background'
-          : 'border-brand-purple/40 text-ink hover:border-brand-purple hover:text-brand-purple',
-      ].join(' ')}
+          ? 'text-background hover:text-background'
+          : 'text-ink hover:text-brand-purple hover:bg-white/80'
+      }`}
     >
+      {pressed ? (
+        <m.span
+          layoutId="catalog-price"
+          aria-hidden="true"
+          className="bg-brand-purple rounded-pill absolute inset-0 -z-10 shadow-[0_8px_16px_-12px_rgb(92_34_67/0.9)]"
+          transition={highlight}
+        />
+      ) : null}
       {children}
     </a>
   );
+}
+
+function selectFilter(href: string, pressed: boolean, clientFilters: boolean) {
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!clientFilters || isModifiedClick(event)) return;
+    event.preventDefault();
+    if (pressed) return;
+    window.history.pushState(null, '', href);
+  };
 }

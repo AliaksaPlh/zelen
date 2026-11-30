@@ -1,11 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AddToCartButton } from '@/features/cart/add-to-cart-button';
 import { FavoriteButton } from '@/features/catalog/favorite-button';
 import { Button } from '@/components/ui/button';
+import { ArrowIcon } from '@/components/ui/line-icons';
 import { Price } from '@/components/ui/price';
+import { categoryLabels } from '@/shared/schemas/catalog-filters';
 import type { Product } from '@/shared/schemas/product';
 
 export function ProductPreview({
@@ -17,7 +19,10 @@ export function ProductPreview({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const severalPhotos = product.images.length > 1;
+  const [index, setIndex] = useState(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const image = product.images[index];
+  const several = product.images.length > 1;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -25,51 +30,107 @@ export function ProductPreview({
     dialog.showModal();
   }, []);
 
+  function show(next: number) {
+    const count = product.images.length;
+    if (count === 0) return;
+    setIndex((next + count) % count);
+  }
+
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="bg-background text-ink rounded-card backdrop:bg-ink/40 m-auto max-h-[calc(100dvh-2rem)] w-max max-w-[calc(100%-2rem)] overflow-hidden border-0 p-0 md:max-h-[calc(100dvh-4rem)]"
+      className="product-preview bg-background text-ink rounded-card backdrop:bg-ink/45 m-auto flex max-h-[calc(100dvh-1.5rem)] w-[min(calc(100%-1.5rem),56rem)] flex-col overflow-hidden border-0 p-0 shadow-[0_30px_80px_-30px_rgb(92_34_67/0.7)] backdrop:backdrop-blur-[2px]"
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
-      <div className="flex max-h-[calc(100dvh-2rem)] flex-col md:max-h-[calc(100dvh-4rem)]">
-        <div className="flex justify-end px-3 pt-3">
-          <button
-            type="button"
-            aria-label="Закрыть"
-            className="text-ink hover:text-brand-purple inline-flex size-11 items-center justify-center"
-            onClick={() => dialogRef.current?.close()}
+      <div className="grid min-h-0 w-full overflow-y-auto md:h-[min(36rem,calc(100dvh-1.5rem))] md:grid-cols-2 md:overflow-hidden">
+        <div className="bg-brand-purple/10 flex min-h-0 min-w-0 flex-col md:h-full">
+          <div
+            className="relative aspect-[5/4] max-h-[34vh] w-full sm:max-h-[40vh] md:aspect-auto md:max-h-none md:min-h-0 md:flex-1"
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              swipe.current = { x: event.clientX, y: event.clientY };
+            }}
+            onPointerUp={(event) => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start) return;
+              const dx = event.clientX - start.x;
+              const dy = event.clientY - start.y;
+              if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+              show(index + (dx < 0 ? 1 : -1));
+            }}
           >
-            <CloseIcon />
-          </button>
-        </div>
-        <div className="flex w-[min(calc(52vh*0.8+2.5rem),calc(100vw-2rem))] flex-col gap-4 px-5 pb-5">
-          {product.images.length > 0 ? (
-            <ul
-              className={
-                severalPhotos
-                  ? 'mx-auto flex max-h-[min(52vh,calc((100vw-4.5rem)*1.25))] w-max flex-col gap-3 overflow-y-auto'
-                  : 'mx-auto flex w-max flex-col'
-              }
-            >
-              {product.images.map((image) => (
-                <li key={image.src}>
-                  <div className="bg-brand-purple/10 rounded-card relative aspect-[4/5] w-[min(calc(52vh*0.8),calc(100vw-4.5rem))] overflow-hidden">
+            {image ? (
+              <Image
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 48rem) 28rem, 100vw"
+                className="preview-photo object-cover"
+              />
+            ) : null}
+            {several ? (
+              <>
+                <PhotoStep
+                  label="Предыдущее фото"
+                  className="left-3"
+                  onClick={() => show(index - 1)}
+                >
+                  <ArrowIcon className="size-5 rotate-180" />
+                </PhotoStep>
+                <PhotoStep
+                  label="Следующее фото"
+                  className="right-3"
+                  onClick={() => show(index + 1)}
+                >
+                  <ArrowIcon className="size-5" />
+                </PhotoStep>
+              </>
+            ) : null}
+          </div>
+          {several ? (
+            <ul className="flex gap-2 overflow-x-auto p-3">
+              {product.images.map((item, itemIndex) => (
+                <li key={item.src} className="shrink-0">
+                  <button
+                    type="button"
+                    aria-label={`Фото ${itemIndex + 1}`}
+                    aria-current={itemIndex === index ? 'true' : undefined}
+                    onClick={() => setIndex(itemIndex)}
+                    className={`relative size-16 overflow-hidden rounded-xl ${
+                      itemIndex === index
+                        ? 'ring-brand-purple ring-2'
+                        : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
                     <Image
-                      src={image.src}
-                      alt={image.alt}
+                      src={item.src}
+                      alt=""
                       fill
-                      sizes="(min-width: 48rem) 420px, 90vw"
+                      sizes="64px"
                       className="object-cover"
                     />
-                  </div>
+                  </button>
                 </li>
               ))}
             </ul>
           ) : null}
+        </div>
+
+        <div className="flex min-h-0 min-w-0 flex-col gap-4 overflow-y-auto p-5 md:h-full md:p-8 md:pt-16">
+          <p className="text-brand-green text-xs font-medium tracking-[0.18em] uppercase">
+            {categoryLabels[product.category]}
+          </p>
+          {product.isAvailable ? null : (
+            <p className="bg-brand-purple text-background rounded-pill w-fit px-3 py-1 text-sm leading-5">
+              Нет в наличии
+            </p>
+          )}
           <h2
             id={titleId}
             className="font-display text-2xl leading-tight font-semibold md:text-3xl"
@@ -77,16 +138,54 @@ export function ProductPreview({
             {product.title}
           </h2>
           <Price kopecks={product.price} className="text-xl md:text-2xl" />
-          <div className="flex flex-wrap items-center gap-3">
+          <p>{product.description}</p>
+          {product.composition ? (
+            <p className="text-ink/75 text-sm">
+              <span className="text-ink font-medium">Состав. </span>
+              {product.composition}
+            </p>
+          ) : null}
+          <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
             <FavoriteButton productId={product.id} />
             <AddToCartButton product={product} />
-            <Button href={`/catalog/${product.slug}`} variant="secondary">
+            <Button href={`/catalog/${product.slug}`} variant="secondary" arrow>
               Подробнее
             </Button>
           </div>
         </div>
       </div>
+      <button
+        type="button"
+        aria-label="Закрыть"
+        className="bg-background/85 text-ink hover:text-brand-purple absolute top-3 right-3 z-20 inline-flex size-11 items-center justify-center rounded-full shadow-sm backdrop-blur-sm"
+        onClick={() => dialogRef.current?.close()}
+      >
+        <CloseIcon />
+      </button>
     </dialog>
+  );
+}
+
+function PhotoStep({
+  label,
+  className,
+  onClick,
+  children,
+}: {
+  label: string;
+  className: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`bg-background/85 text-ink hover:text-brand-purple absolute top-1/2 z-10 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full shadow-sm ${className}`}
+    >
+      {children}
+    </button>
   );
 }
 

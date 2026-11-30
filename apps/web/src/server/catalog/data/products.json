@@ -6,7 +6,7 @@
     "description": "Небольшой букет в нежно-розовой упаковке с крупной хризантемой в центре.",
     "price": 6500,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "under-100",
     "images": [
       {
@@ -24,7 +24,7 @@
     "description": "Яркие экзотические цветы в белой коробке с ручками — удобно нести и не нужна ваза.",
     "price": 12000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "100-150",
     "images": [
       {
@@ -42,7 +42,7 @@
     "description": "Пышный букет в бордово-винных тонах с георгинами и розовым эвкалиптом.",
     "price": 17500,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "150-200",
     "images": [
       {
@@ -60,7 +60,7 @@
     "description": "Глубокий бордовый букет с каллами и лилией. Сейчас этого букета нет в наличии.",
     "price": 23000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "200-250",
     "images": [
       {
@@ -78,7 +78,7 @@
     "description": "Тёплый осенний букет из гвоздик, пионовидных роз и амариллиса с ягодами шиповника.",
     "price": 29000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "250-350",
     "images": [
       {
@@ -96,7 +96,7 @@
     "description": "Крупный букет из персиковых роз и маттиолы с яркими ветками илекса.",
     "price": 42000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "350-plus",
     "images": [
       {
@@ -114,7 +114,7 @@
     "description": "Осенний букет в терракотовых тонах: помпонные георгины, хризантемы и кочан декоративной капусты в центре.",
     "price": 14500,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "100-150",
     "images": [
       {
@@ -132,7 +132,7 @@
     "description": "Максимально стойкий состав: лилии, антуриумы и стрелиции простоят долго.",
     "price": 16000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "150-200",
     "images": [
       {
@@ -150,7 +150,7 @@
     "description": "Сочный букет в цветной упаковке с герберами, пионовидными розами и орхидеей ванда.",
     "price": 19000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "150-200",
     "images": [
       {
@@ -168,7 +168,7 @@
     "description": "Лёгкий букет из нежных пионовидных роз и гвоздик с веточками лимониума.",
     "price": 13500,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "100-150",
     "images": [
       {
@@ -186,7 +186,7 @@
     "description": "Композиция в форме сердца из красных роз с бархатной лентой.",
     "price": 32000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "250-350",
     "images": [
       {
@@ -204,7 +204,7 @@
     "description": "Новогодняя композиция в коробке: голубая пихта нобилис, серебряный антуриум и заснеженные веточки.",
     "price": 11000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "100-150",
     "images": [
       {
@@ -222,7 +222,7 @@
     "description": "Новогодняя композиция в бархатной коробке с красными свечами и яркими веточками.",
     "price": 12000,
     "currency": "BYN",
-    "category": "bouquet",
+    "category": "author",
     "priceRange": "100-150",
     "images": [
       {

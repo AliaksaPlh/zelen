@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
-export const productCategorySchema = z.enum(['bouquet', 'gift', 'postcard']);
+export const productCategorySchema = z.enum([
+  'mono',
+  'author',
+  'gift',
+  'postcard',
+]);
 
 export const priceRangeSchema = z.enum([
   'under-100',

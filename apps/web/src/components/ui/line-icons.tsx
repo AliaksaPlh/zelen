@@ -124,6 +124,50 @@ export function ArrowIcon({ className }: IconProps) {
   );
 }
 
+export function BouquetIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <circle cx="12" cy="6.8" r="2.35" />
+      <circle cx="16.6" cy="10.2" r="2.35" />
+      <circle cx="14.8" cy="15.2" r="2.35" />
+      <circle cx="9.2" cy="15.2" r="2.35" />
+      <circle cx="7.4" cy="10.2" r="2.35" />
+      <circle cx="12" cy="11.2" r="2.15" fill="currentColor" stroke="none" />
+    </LineIcon>
+  );
+}
+
+export function StarIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <path d="M12 3.2 14.4 8.6l5.9.5-4.5 3.9 1.4 5.7L12 15.9 6.8 18.7l1.4-5.7L3.7 9.1l5.9-.5z" />
+    </LineIcon>
+  );
+}
+
+export function PostcardIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 9.5h18" />
+      <path d="M7 13h5.5" />
+      <path d="M7 16h3.5" />
+      <circle cx="16.5" cy="14.5" r="1.7" />
+    </LineIcon>
+  );
+}
+
+export function GridIcon({ className }: IconProps) {
+  return (
+    <LineIcon className={className}>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+    </LineIcon>
+  );
+}
+
 export function GiftIcon({ className }: IconProps) {
   return (
     <LineIcon className={className}>

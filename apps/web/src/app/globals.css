@@ -235,8 +235,16 @@
   .map-pin,
   .wave-drift,
   .wave-drift-slow,
-  .check-draw {
+  .check-draw,
+  .preview-photo,
+  dialog.product-preview {
     animation: none;
+  }
+
+  dialog.product-preview {
+    transition: none;
+    opacity: 1;
+    transform: none;
   }
 
   .check-draw {
@@ -272,6 +280,39 @@
 @keyframes draw-on-scroll {
   from {
     scale: var(--draw-from, 0 1);
+  }
+}
+
+dialog.product-preview {
+  opacity: 0;
+  transform: translateY(1rem) scale(0.98);
+  transition:
+    opacity 280ms ease-out,
+    transform 280ms ease-out,
+    display 280ms allow-discrete,
+    overlay 280ms allow-discrete;
+}
+
+dialog.product-preview[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog.product-preview[open] {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+}
+
+.preview-photo {
+  animation: preview-photo 360ms ease-out;
+}
+
+@keyframes preview-photo {
+  from {
+    opacity: 0;
+    scale: 1.04;
   }
 }
 

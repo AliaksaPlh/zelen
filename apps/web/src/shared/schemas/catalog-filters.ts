@@ -6,7 +6,8 @@ import {
 } from './product';
 
 export const categoryLabels = {
-  bouquet: 'Букеты',
+  mono: 'Монобукеты',
+  author: 'Авторские букеты',
   gift: 'Подарки',
   postcard: 'Открытки',
 } as const satisfies Record<ProductCategory, string>;

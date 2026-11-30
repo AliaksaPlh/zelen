@@ -14,8 +14,12 @@ export const metadata: Metadata = {
 const featuredCount = 6;
 
 export default function Home() {
-  const bouquets = listProducts({ category: 'bouquet' })
-    .filter((product) => product.isAvailable)
+  const bouquets = listProducts()
+    .filter(
+      (product) =>
+        product.isAvailable &&
+        (product.category === 'mono' || product.category === 'author'),
+    )
     .slice(0, featuredCount);
 
   return (
