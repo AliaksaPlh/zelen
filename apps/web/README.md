@@ -1,8 +1,8 @@
 # @zelen/web
 
-zéleń storefront (Next.js App Router).
+The zéleń storefront. The project overview, screenshots, stack, and the live site are in the [repository README](../../README.md).
 
-Run from the repository root:
+From the repository root:
 
 ```bash
 npm run dev
