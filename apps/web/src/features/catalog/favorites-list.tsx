@@ -1,11 +1,14 @@
 'use client';
 
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
+import { m } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSyncExternalStore } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Price } from '@/components/ui/price';
 import {
   getFavoriteIdsSnapshot,
@@ -13,8 +16,10 @@ import {
   subscribeToFavorites,
   writeFavoriteIds,
 } from '@/features/catalog/favorites-storage';
+import { FavoriteButton } from '@/features/catalog/favorite-button';
 
 export function FavoritesList() {
+  const [listRef] = useAutoAnimate<HTMLUListElement>();
   const ids = useSyncExternalStore(
     subscribeToFavorites,
     getFavoriteIdsSnapshot,
@@ -31,10 +36,11 @@ export function FavoritesList() {
 
   if (ids.length === 0) {
     return (
-      <div className="mt-4 flex flex-col items-start gap-6">
-        <p>В избранном пока пусто.</p>
-        <Button href="/catalog">Смотреть букеты</Button>
-      </div>
+      <EmptyState message="В избранном пока пусто.">
+        <Button href="/catalog" arrow>
+          Смотреть букеты
+        </Button>
+      </EmptyState>
     );
   }
 
@@ -66,24 +72,35 @@ export function FavoritesList() {
 
   if (products.length === 0) {
     return (
-      <div className="mt-4 flex flex-col items-start gap-6">
-        <p>В избранном пока пусто.</p>
-        <Button href="/catalog">Смотреть букеты</Button>
+      <EmptyState message="В избранном пока пусто.">
+        <Button href="/catalog" arrow>
+          Смотреть букеты
+        </Button>
         <ClearFavoritesButton />
-      </div>
+      </EmptyState>
     );
   }
 
   return (
     <div className="mt-6 flex flex-col items-start gap-6">
-      <ul className="flex w-full flex-col gap-4">
-        {products.map((product) => {
+      <ul ref={listRef} className="flex w-full flex-col gap-4">
+        {products.map((product, index) => {
           const image = product.images[0];
           return (
-            <li key={product.id}>
+            <m.li
+              key={product.id}
+              className="flex items-center gap-2"
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.4,
+                ease: 'easeOut',
+                delay: index * 0.06,
+              }}
+            >
               <Link
                 href={`/catalog/${product.slug}`}
-                className="hover:text-brand-green flex items-center gap-4 no-underline"
+                className="group hover:text-brand-green flex min-w-0 flex-1 items-center gap-4 no-underline"
               >
                 <div className="bg-brand-purple/10 rounded-card relative size-20 shrink-0 overflow-hidden">
                   {image ? (
@@ -92,7 +109,7 @@ export function FavoritesList() {
                       alt=""
                       fill
                       sizes="80px"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-110"
                     />
                   ) : null}
                 </div>
@@ -103,7 +120,8 @@ export function FavoritesList() {
                   <Price kopecks={product.price} />
                 </span>
               </Link>
-            </li>
+              <FavoriteButton productId={product.id} />
+            </m.li>
           );
         })}
       </ul>

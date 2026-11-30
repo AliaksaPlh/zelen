@@ -22,13 +22,7 @@ export default async function CatalogPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <SectionHeading as="h1">Каталог</SectionHeading>
-        <p className="mt-4 max-w-2xl">
-          Букеты, подарки и открытки. Отберите по типу и цене — то, чего сейчас
-          нет в наличии, остаётся в списке.
-        </p>
-      </div>
+      <SectionHeading as="h1">Каталог</SectionHeading>
       <CatalogBrowser initialFilters={filters} initialProducts={products} />
     </div>
   );

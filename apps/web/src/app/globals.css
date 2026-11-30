@@ -68,7 +68,8 @@
   ::backdrop {
     transition-property:
       color, background-color, border-color, outline-color,
-      text-decoration-color, opacity, transform, scale, box-shadow, fill, stroke;
+      text-decoration-color, opacity, transform, translate, scale, box-shadow,
+      fill, stroke;
     transition-duration: 200ms;
     transition-timing-function: ease-out;
   }
@@ -98,6 +99,179 @@
     .pressable:active:not([aria-disabled='true']) {
       scale: none;
     }
+  }
+}
+
+/* Server-rendered text rises in CSS, not Motion: it must show before
+   hydration so LCP does not wait for the JS bundle. Stagger with `--i`
+   (see riseIn()). Inline elements need `inline-block` for the transform. */
+.rise-in {
+  animation: rise-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) rotate(var(--rise-tilt, 0deg));
+  }
+}
+
+/* `backwards`, not `both`: after the settle the hover zoom owns `scale`. */
+.photo-settle {
+  animation: photo-settle 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes photo-settle {
+  from {
+    scale: 1.08;
+  }
+}
+
+.menu-drop {
+  animation: menu-drop 220ms ease-out;
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* Map placeholder under a lazy iframe: visible until the map paints over it. */
+.map-shimmer {
+  background:
+    linear-gradient(
+        110deg,
+        transparent 30%,
+        rgb(255 255 255 / 0.55) 50%,
+        transparent 70%
+      )
+      0 0 / 250% 100%,
+    color-mix(in srgb, var(--color-brand-purple) 8%, transparent);
+  animation: map-shimmer 1.8s linear infinite;
+}
+
+@keyframes map-shimmer {
+  from {
+    background-position:
+      125% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      -125% 0,
+      0 0;
+  }
+}
+
+.map-pin {
+  animation: map-pin 1.2s ease-in-out infinite;
+}
+
+@keyframes map-pin {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.check-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: check-draw 0.6s ease-out 0.25s forwards;
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes field-shake {
+  20%,
+  60% {
+    translate: -4px 0;
+  }
+  40%,
+  80% {
+    translate: 4px 0;
+  }
+}
+
+/* Ruled paper under the postcard text; keep the line step equal to line-height. */
+.postcard-lines {
+  --line: 1.75rem;
+  line-height: var(--line);
+  background: linear-gradient(
+      to bottom,
+      transparent calc(var(--line) - 1px),
+      color-mix(in srgb, var(--color-brand-purple) 22%, transparent)
+        calc(var(--line) - 1px)
+    )
+    0 0 / 100% var(--line) local;
+}
+
+/* Footer wave SVGs are 200% wide with a seamless half, so -50% loops. */
+.wave-drift {
+  animation: wave-drift 18s linear infinite;
+}
+
+.wave-drift-slow {
+  animation: wave-drift 30s linear infinite reverse;
+}
+
+@keyframes wave-drift {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .photo-settle,
+  .menu-drop,
+  .map-shimmer,
+  .map-pin,
+  .wave-drift,
+  .wave-drift-slow,
+  .check-draw {
+    animation: none;
+  }
+
+  .check-draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scroll-driven, no JS. Browsers without view timelines just show the block. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-on-scroll {
+      animation: reveal-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Set --draw-from to `0 1` (horizontal) or `1 0` (vertical). */
+    .draw-on-scroll {
+      animation: draw-on-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+  }
+}
+
+@keyframes reveal-on-scroll {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes draw-on-scroll {
+  from {
+    scale: var(--draw-from, 0 1);
   }
 }
 

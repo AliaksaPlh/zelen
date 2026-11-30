@@ -239,7 +239,9 @@ function AddonCard({
         <Price kopecks={product.price} />
       </div>
       <Button
-        className={active ? 'mt-auto' : 'pointer-events-none mt-auto'}
+        className={
+          active ? 'mt-auto w-full' : 'pointer-events-none mt-auto w-full'
+        }
         disabled={!active || leaving}
         onClick={(event) => {
           event.stopPropagation();

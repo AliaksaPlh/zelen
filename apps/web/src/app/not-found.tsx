@@ -19,7 +19,7 @@ export default function NotFound() {
         Ссылка устарела или адрес набран с ошибкой. Вернитесь на главную или
         откройте каталог.
       </p>
-      <Button href="/" className="mt-8">
+      <Button href="/" arrow className="mt-8">
         На главную
       </Button>
     </Container>

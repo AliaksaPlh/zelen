@@ -88,8 +88,6 @@ function normalizeCustomer(customer: CheckoutFormValues): CheckoutFormValues {
 
   return {
     name: customer.name.trim(),
-    foreignPhone: customer.foreignPhone,
-    phoneRegion: customer.foreignPhone ? customer.phoneRegion : 'by',
     phone: customer.phone.trim(),
     fulfillment: customer.fulfillment,
     address: needsAddress ? customer.address.trim() : '',

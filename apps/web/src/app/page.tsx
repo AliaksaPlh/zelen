@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { Button } from '@/components/ui/button';
-import { Container } from '@/components/ui/container';
+import Link from 'next/link';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { shop } from '@/shared/config/shop';
+import { ProductGridReveal } from '@/features/catalog/product-grid-reveal';
+import { HomeHero } from '@/features/home/home-hero';
+import { listProducts } from '@/server/catalog/catalog.service';
 
 export const metadata: Metadata = {
   title: { absolute: 'Цветы и подарки — zéleń' },
@@ -10,17 +11,28 @@ export const metadata: Metadata = {
     'zéleń — цветы и подарки в Минске. Доставка по городу и самовывоз в Зелёном Лугу.',
 };
 
+const featuredCount = 6;
+
 export default function Home() {
+  const bouquets = listProducts({ category: 'bouquet' })
+    .filter((product) => product.isAvailable)
+    .slice(0, featuredCount);
+
   return (
-    <Container size="narrow">
-      <SectionHeading as="h1">zéleń</SectionHeading>
-      <p className="mt-4 text-lg">
-        Цветы и подарки из {shop.districtFrom}. Собираем букеты и привозим по
-        Минску или отдаём в магазине на {shop.address}.
-      </p>
-      <Button href="/catalog" className="mt-8">
-        Смотреть букеты
-      </Button>
-    </Container>
+    <div className="gap-section flex flex-col">
+      <HomeHero />
+      {bouquets.length > 0 ? (
+        <section
+          aria-labelledby="featured-title"
+          className="flex flex-col gap-6"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+            <SectionHeading id="featured-title">Букеты сейчас</SectionHeading>
+            <Link href="/catalog">Весь каталог</Link>
+          </div>
+          <ProductGridReveal products={bouquets} />
+        </section>
+      ) : null}
+    </div>
   );
 }

@@ -2,7 +2,6 @@ import { shop } from '@/shared/config/shop';
 import {
   deliveryIntervalOptions,
   fulfillmentNeedsInterval,
-  phoneRegionOptions,
   type CheckoutFormValues,
 } from '@/shared/schemas/checkout';
 import type { StoredOrder } from '@/shared/schemas/order';
@@ -30,7 +29,7 @@ export function formatShopOrderMessage(order: StoredOrder): string {
     `Итого: ${formatKopecks(order.total)}`,
     '',
     `Заказчик: ${customer.name}`,
-    `Телефон: ${formatPhone(customer)}`,
+    `Телефон: ${customer.phone}`,
     `Получение: ${formatReceipt(customer)}`,
     `Дата: ${formatOrderDate(customer.date)}`,
   ];
@@ -55,14 +54,6 @@ export function formatShopOrderMessage(order: StoredOrder): string {
 
 function formatKopecks(kopecks: number): string {
   return bynFormat.format(kopecks / 100);
-}
-
-function formatPhone(customer: CheckoutFormValues): string {
-  if (!customer.foreignPhone) return customer.phone;
-  const region = phoneRegionOptions.find(
-    (option) => option.value === customer.phoneRegion,
-  );
-  return region ? `${customer.phone} (${region.label})` : customer.phone;
 }
 
 function formatReceipt(customer: CheckoutFormValues): string {

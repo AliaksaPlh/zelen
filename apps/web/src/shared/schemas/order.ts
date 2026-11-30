@@ -19,7 +19,6 @@ export const createOrderInputSchema = z
     const fields = [
       customer.name,
       customer.phone,
-      customer.phoneRegion,
       customer.address,
       customer.date,
       customer.interval,

@@ -1,12 +1,18 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { AddToCartButton } from '@/features/cart/add-to-cart-button';
 import { FavoriteButton } from '@/features/catalog/favorite-button';
-import { getProductBySlug } from '@/server/catalog/catalog.service';
+import { ProductGridReveal } from '@/features/catalog/product-grid-reveal';
+import { ProductPhoto } from '@/features/catalog/product-photo';
+import {
+  getProductBySlug,
+  listProducts,
+} from '@/server/catalog/catalog.service';
 import { Price } from '@/components/ui/price';
 import { SectionHeading } from '@/components/ui/section-heading';
-import type { ProductImage } from '@/shared/schemas/product';
+import { riseIn } from '@/shared/lib/rise-in';
+
+const relatedCount = 3;
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -30,57 +36,66 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
-  return (
-    <div className="grid items-start gap-8 lg:grid-cols-2">
-      <ul className="flex flex-col gap-4">
-        {product.images.map((image, index) => (
-          <li key={image.src}>
-            <ProductPhoto image={image} priority={index === 0} />
-          </li>
-        ))}
-      </ul>
+  const related = listProducts({ category: product.category })
+    .filter((other) => other.id !== product.id && other.isAvailable)
+    .slice(0, relatedCount);
 
-      <div className="flex flex-col items-start gap-4">
-        {product.isAvailable ? null : (
-          <p className="bg-brand-purple text-background rounded-pill px-3 py-1 text-sm leading-5">
-            Нет в наличии
+  return (
+    <div className="gap-section flex flex-col">
+      <div className="grid items-start gap-8 lg:grid-cols-2">
+        <ul className="flex flex-col gap-4">
+          {product.images.map((image, index) => (
+            <li key={image.src}>
+              <ProductPhoto image={image} priority={index === 0} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-col items-start gap-4 lg:sticky lg:top-28">
+          {product.isAvailable ? null : (
+            <p
+              className="rise-in bg-brand-purple text-background rounded-pill px-3 py-1 text-sm leading-5"
+              style={riseIn(0)}
+            >
+              Нет в наличии
+            </p>
+          )}
+          <div className="rise-in" style={riseIn(1)}>
+            <SectionHeading as="h1">{product.title}</SectionHeading>
+          </div>
+          <div className="rise-in" style={riseIn(2)}>
+            <Price kopecks={product.price} className="text-2xl" />
+          </div>
+          <p className="rise-in max-w-xl" style={riseIn(3)}>
+            {product.description}
           </p>
-        )}
-        <SectionHeading as="h1">{product.title}</SectionHeading>
-        <Price kopecks={product.price} className="text-2xl" />
-        <p className="max-w-xl">{product.description}</p>
-        {product.composition ? (
-          <section className="flex flex-col gap-2">
-            <SectionHeading>Состав</SectionHeading>
-            <p>{product.composition}</p>
-          </section>
-        ) : null}
-        <div className="mt-2 flex flex-wrap items-center gap-3">
-          <AddToCartButton product={product} />
-          <FavoriteButton productId={product.id} />
+          {product.composition ? (
+            <section className="rise-in flex flex-col gap-2" style={riseIn(4)}>
+              <SectionHeading>Состав</SectionHeading>
+              <p>{product.composition}</p>
+            </section>
+          ) : null}
+          <div
+            className="rise-in mt-2 flex flex-wrap items-center gap-3"
+            style={riseIn(5)}
+          >
+            <AddToCartButton product={product} />
+            <FavoriteButton productId={product.id} />
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
 
-function ProductPhoto({
-  image,
-  priority,
-}: {
-  image: ProductImage;
-  priority: boolean;
-}) {
-  return (
-    <div className="bg-brand-purple/10 rounded-card relative aspect-[4/5] overflow-hidden">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        priority={priority}
-        sizes="(min-width: 1024px) 480px, 100vw"
-        className="object-cover"
-      />
+      {related.length > 0 ? (
+        <section
+          aria-labelledby="related-title"
+          className="flex flex-col gap-6"
+        >
+          <SectionHeading id="related-title">
+            Вам может понравиться
+          </SectionHeading>
+          <ProductGridReveal products={related} />
+        </section>
+      ) : null}
     </div>
   );
 }

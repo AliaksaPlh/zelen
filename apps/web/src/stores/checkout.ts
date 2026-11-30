@@ -15,8 +15,6 @@ type CheckoutState = CheckoutDraft & {
 
 const emptyDraft: CheckoutDraft = {
   name: '',
-  foreignPhone: false,
-  phoneRegion: 'by',
   phone: '',
   fulfillment: 'courier',
   address: '',
@@ -39,7 +37,7 @@ export const useCheckoutStore = create<CheckoutState>()(
       name: 'zelen-checkout',
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
-      version: 1,
+      version: 2,
       partialize: (state) => readCheckoutDraft(state),
       migrate: (persisted) => readCheckoutDraft(persisted),
     },
@@ -62,8 +60,6 @@ function readCheckoutDraft(persisted: unknown): CheckoutDraft {
 
   return {
     name: readString(raw.name),
-    foreignPhone: raw.foreignPhone === true,
-    phoneRegion: readString(raw.phoneRegion) || 'by',
     phone: readString(raw.phone),
     fulfillment: nextFulfillment,
     address: readString(raw.address),

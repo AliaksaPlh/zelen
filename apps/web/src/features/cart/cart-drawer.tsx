@@ -1,10 +1,12 @@
 'use client';
 
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useId, useRef, useState } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
+import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Button } from '@/components/ui/button';
-import { Price } from '@/components/ui/price';
+import { EmptyState } from '@/components/ui/empty-state';
 import { CartLine, QuietClearButton } from '@/features/cart/cart-line';
 import { CartTotalNote } from '@/features/cart/cart-total-note';
 import { selectTotalAmount, useCartStore, type CartItem } from '@/stores/cart';
@@ -20,6 +22,7 @@ export function CartDrawer({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [hydrated, setHydrated] = useState(false);
+  const [listRef] = useAutoAnimate<HTMLUListElement>();
   const items = useCartStore((state) => state.items);
   const removeItem = useCartStore((state) => state.removeItem);
   const setQuantity = useCartStore((state) => state.setQuantity);
@@ -82,17 +85,24 @@ export function CartDrawer({
           </button>
         </div>
         {!hydrated ? null : items.length === 0 ? (
-          <div className="flex flex-col items-start gap-6 px-5 pb-6">
-            <p>В корзине пока пусто.</p>
-            <Button href="/catalog">Смотреть букеты</Button>
+          <div className="px-5 pb-6">
+            <EmptyState message="В корзине пока пусто.">
+              <Button href="/catalog" arrow>
+                Смотреть букеты
+              </Button>
+            </EmptyState>
           </div>
         ) : (
           <>
-            <ul className="flex flex-1 flex-col gap-6 overflow-y-auto px-5 pb-6">
-              {items.map((item) => (
+            <ul
+              ref={listRef}
+              className="flex flex-1 flex-col overflow-y-auto px-5"
+            >
+              {items.map((item, index) => (
                 <CartLine
                   key={item.productId}
                   item={item}
+                  index={index}
                   unavailable={unavailable.has(item.productId)}
                   onDecrease={() =>
                     setQuantity(item.productId, item.quantity - 1)
@@ -107,11 +117,13 @@ export function CartDrawer({
             <div className="border-brand-purple/15 flex flex-col gap-4 border-t px-5 py-4">
               <div className="flex flex-col gap-2">
                 <p className="text-xl">
-                  Итого <Price kopecks={total} />
+                  Итого <AnimatedPrice kopecks={total} />
                 </p>
                 <CartTotalNote />
               </div>
-              <Button href="/cart">Перейти в корзину</Button>
+              <Button href="/cart" arrow>
+                Перейти в корзину
+              </Button>
               <QuietClearButton onClick={clear} />
             </div>
           </>

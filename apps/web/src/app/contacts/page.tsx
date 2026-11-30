@@ -1,8 +1,17 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Container } from '@/components/ui/container';
+import { Button } from '@/components/ui/button';
+import { InfoCard } from '@/components/ui/info-card';
+import {
+  ArrowIcon,
+  ClockIcon,
+  InstagramIcon,
+  PinIcon,
+} from '@/components/ui/line-icons';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { OpenStatus } from '@/features/shop/open-status';
 import { shop, shopMapEmbedUrl, shopMapUrl } from '@/shared/config/shop';
+import { riseIn } from '@/shared/lib/rise-in';
 
 export const metadata: Metadata = {
   title: 'Контакты',
@@ -12,48 +21,92 @@ export const metadata: Metadata = {
 
 export default function ContactsPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <Container size="narrow" className="flex flex-col gap-8">
-        <div>
+    <div className="flex flex-col gap-10">
+      <div className="max-w-2xl">
+        <div className="rise-in" style={riseIn(0)}>
           <SectionHeading as="h1">Контакты</SectionHeading>
-          <p className="mt-4">
-            Магазин в {shop.districtIn}. Напишите в Instagram или приходите в
-            часы работы.
-          </p>
         </div>
+        <p className="rise-in mt-4" style={riseIn(1)}>
+          Магазин в {shop.districtIn}. Напишите в Instagram или приходите в часы
+          работы.
+        </p>
+      </div>
 
-        <address className="flex flex-col gap-2 not-italic">
+      <address className="grid gap-4 not-italic sm:grid-cols-3">
+        <InfoCard
+          icon={<PinIcon />}
+          title="Адрес"
+          className="rise-in"
+          style={riseIn(2)}
+        >
           <p>{shop.address}</p>
+          <a href={shopMapUrl()} rel="noreferrer" target="_blank">
+            Построить маршрут
+          </a>
+        </InfoCard>
+        <InfoCard
+          icon={<ClockIcon />}
+          title="Часы работы"
+          className="rise-in"
+          style={riseIn(3)}
+        >
           <p>{shop.hours}</p>
-          <p>
-            <a href={shop.instagramUrl} rel="noreferrer" target="_blank">
-              Instagram {shop.instagramHandle}
-            </a>
-          </p>
-        </address>
+          <OpenStatus />
+        </InfoCard>
+        <InfoCard
+          icon={<InstagramIcon />}
+          title="Instagram"
+          className="rise-in"
+          style={riseIn(4)}
+        >
+          <p>Напишите нам в директ.</p>
+          <a href={shop.instagramUrl} rel="noreferrer" target="_blank">
+            @{shop.instagramHandle}
+          </a>
+        </InfoCard>
+      </address>
 
-        <Image
-          src="/brand/storefront.jpg"
-          alt={`Витрина магазина zéleń на ${shop.address}`}
-          width={480}
-          height={640}
-          sizes="(min-width: 640px) 28rem, 100vw"
-          className="rounded-card w-full max-w-md"
-        />
-      </Container>
-
-      <div className="flex flex-col gap-3">
-        <div className="border-brand-purple/30 rounded-card h-72 w-full overflow-hidden border lg:h-[400px] lg:w-[900px]">
-          <iframe
-            title={`Карта: ${shop.address}`}
-            src={shopMapEmbedUrl()}
-            className="h-full w-full"
-            loading="lazy"
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,28rem)_1fr]">
+        <div className="reveal-on-scroll group rounded-card relative isolate aspect-[3/4] w-full max-w-md overflow-hidden">
+          <Image
+            src="/brand/storefront.jpg"
+            alt={`Витрина магазина zéleń на ${shop.address}`}
+            fill
+            sizes="(min-width: 640px) 28rem, 100vw"
+            className="photo-settle object-cover transition-[scale] duration-700 ease-out motion-safe:group-hover:scale-105"
           />
+          <p className="bg-background/80 text-ink rounded-pill absolute bottom-4 left-4 flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium backdrop-blur-md">
+            <PinIcon className="text-brand-purple size-4" />
+            {shop.district}
+          </p>
         </div>
-        <a href={shopMapUrl()} rel="noreferrer" target="_blank">
-          Открыть на Яндекс.Картах
-        </a>
+
+        <div className="reveal-on-scroll flex flex-col gap-4">
+          <div className="border-brand-purple/30 rounded-card relative h-80 w-full overflow-hidden border lg:h-auto lg:flex-1">
+            <div
+              aria-hidden="true"
+              className="map-shimmer absolute inset-0 flex items-center justify-center"
+            >
+              <PinIcon className="map-pin text-brand-purple size-10" />
+            </div>
+            <iframe
+              title={`Карта: ${shop.address}`}
+              src={shopMapEmbedUrl()}
+              className="absolute inset-0 h-full w-full"
+              loading="lazy"
+            />
+          </div>
+          <Button
+            href={shopMapUrl()}
+            variant="secondary"
+            target="_blank"
+            rel="noreferrer"
+            className="group/map gap-2 self-start"
+          >
+            Открыть на Яндекс.Картах
+            <ArrowIcon className="size-5 transition-[translate] duration-300 motion-safe:group-hover/map:translate-x-1" />
+          </Button>
+        </div>
       </div>
     </div>
   );

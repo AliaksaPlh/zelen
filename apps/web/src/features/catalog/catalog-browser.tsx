@@ -1,19 +1,12 @@
 'use client';
 
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import Image from 'next/image';
-import Link from 'next/link';
-import {
-  Suspense,
-  useMemo,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
+import { Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
-import { Price } from '@/components/ui/price';
+import { ProductCard } from '@/features/catalog/product-card';
 import { ProductPreview } from '@/features/catalog/product-preview';
 import {
   catalogHref,
@@ -21,6 +14,7 @@ import {
   parseCatalogLocationSearch,
   sameCatalogFilters,
 } from '@/features/catalog/catalog-search';
+import { isModifiedClick } from '@/shared/lib/is-modified-click';
 import {
   categoryFilters,
   priceRangeFilters,
@@ -114,6 +108,7 @@ function CatalogView({
   onRetry,
 }: CatalogViewProps) {
   const [preview, setPreview] = useState<Product | null>(null);
+  const [gridRef] = useAutoAnimate<HTMLUListElement>();
   const showEmpty = !isError && products.length === 0 && !isFetching;
   const status = isError
     ? 'Не удалось обновить каталог.'
@@ -191,6 +186,7 @@ function CatalogView({
       ) : null}
       {products.length > 0 && !isError ? (
         <ul
+          ref={gridRef}
           aria-busy={isFetching}
           className={[
             'grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3',
@@ -266,70 +262,5 @@ function FilterChip({
     >
       {children}
     </a>
-  );
-}
-
-function isModifiedClick(event: MouseEvent<HTMLAnchorElement>) {
-  return (
-    event.metaKey ||
-    event.altKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.button !== 0
-  );
-}
-
-function ProductCard({
-  product,
-  priority,
-  onPreview,
-}: {
-  product: Product;
-  priority: boolean;
-  onPreview?: (product: Product) => void;
-}) {
-  const image = product.images[0];
-
-  return (
-    <article>
-      <Link
-        href={`/catalog/${product.slug}`}
-        onClick={(event) => {
-          if (!onPreview || isModifiedClick(event)) return;
-          event.preventDefault();
-          onPreview(product);
-        }}
-        className={[
-          'hover:text-brand-green flex flex-col gap-3 no-underline',
-          product.isAvailable ? 'text-ink' : 'text-ink/70',
-        ].join(' ')}
-      >
-        <div className="bg-brand-purple/10 rounded-card relative aspect-square overflow-hidden">
-          {image ? (
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority={priority}
-              sizes="(min-width: 1024px) 300px, 50vw"
-              className={
-                product.isAvailable ? 'object-cover' : 'object-cover grayscale'
-              }
-            />
-          ) : null}
-          {product.isAvailable ? null : (
-            <span className="bg-brand-purple text-background rounded-pill absolute top-3 left-3 px-3 py-1 text-sm leading-5">
-              Нет в наличии
-            </span>
-          )}
-        </div>
-        <div className="flex flex-col gap-1">
-          <h2 className="font-display text-lg leading-tight font-semibold">
-            {product.title}
-          </h2>
-          <Price kopecks={product.price} />
-        </div>
-      </Link>
-    </article>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { m } from 'motion/react';
 import Link from 'next/link';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { CartDrawer } from '@/features/cart/cart-drawer';
@@ -8,6 +9,7 @@ import { selectTotalQuantity, useCartStore } from '@/stores/cart';
 export function CartLink() {
   const [hydrated, setHydrated] = useState(false);
   const [open, setOpen] = useState(false);
+  const [bumps, setBumps] = useState(0);
   const quantity = useCartStore(selectTotalQuantity);
 
   useEffect(() => {
@@ -17,6 +19,18 @@ export function CartLink() {
     void useCartStore.persist.rehydrate();
     return unsubscribe;
   }, []);
+
+  // Rehydration also writes to the store; only bump on real additions after it.
+  useEffect(
+    () =>
+      useCartStore.subscribe((state, previous) => {
+        if (!useCartStore.persist.hasHydrated()) return;
+        if (selectTotalQuantity(state) > selectTotalQuantity(previous)) {
+          setBumps((count) => count + 1);
+        }
+      }),
+    [],
+  );
 
   const count = hydrated ? quantity : 0;
 
@@ -38,16 +52,21 @@ export function CartLink() {
     <>
       <Link
         href="/cart"
+        data-cart-target
         aria-label={hydrated ? cartLabel(count) : 'Корзина'}
         className="pressable text-ink hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
         onClick={onClick}
       >
         <CartIcon />
-        <span
+        <m.span
+          key={bumps}
           className={`bg-brand-purple text-background rounded-pill absolute top-1 right-0 inline-flex h-4 min-w-4 items-center justify-center px-1 text-[0.65rem] leading-none ${hydrated ? '' : 'invisible'}`}
+          initial={bumps > 0 ? { scale: 1.8 } : false}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 14 }}
         >
           {count}
-        </span>
+        </m.span>
       </Link>
       <CartDrawer open={open} onClose={() => setOpen(false)} />
     </>

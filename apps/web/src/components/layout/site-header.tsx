@@ -2,22 +2,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CartLink } from '@/components/layout/cart-link';
 import { FavoritesLink } from '@/components/layout/favorites-link';
+import { HeaderShell } from '@/components/layout/header-shell';
 import { SiteNav } from '@/components/layout/site-nav';
 
 export function SiteHeader() {
   return (
-    <header className="border-brand-purple/20 bg-background sticky top-0 z-40 border-b">
+    <HeaderShell>
       <div className="mx-auto flex w-full max-w-5xl items-center gap-2 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="text-brand-purple flex min-h-11 items-center gap-2 no-underline"
+          className="group/logo text-brand-purple flex min-h-11 items-center gap-2 no-underline"
         >
           <Image
             src="/brand/logo.png"
             alt=""
             width={48}
             height={48}
-            className="size-12"
+            className="size-12 transition-[scale,rotate] duration-300 ease-out group-data-[scrolled=true]/header:scale-[0.85] motion-safe:group-hover/logo:-rotate-12"
           />
           <span className="font-display text-xl">zéleń</span>
         </Link>
@@ -27,6 +28,6 @@ export function SiteHeader() {
           <CartLink />
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

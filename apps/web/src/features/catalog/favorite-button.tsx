@@ -1,6 +1,7 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { m } from 'motion/react';
+import { useState, useSyncExternalStore } from 'react';
 import { HeartIcon } from '@/components/ui/heart-icon';
 import {
   readFavoriteIds,
@@ -9,6 +10,7 @@ import {
 } from '@/features/catalog/favorites-storage';
 
 export function FavoriteButton({ productId }: { productId: string }) {
+  const [pops, setPops] = useState(0);
   const saved = useSyncExternalStore(
     subscribeToFavorites,
     () => readFavoriteIds().includes(productId),
@@ -18,10 +20,12 @@ export function FavoriteButton({ productId }: { productId: string }) {
   function toggle() {
     try {
       const ids = readFavoriteIds();
-      const next = ids.includes(productId)
-        ? ids.filter((id) => id !== productId)
-        : [...ids, productId];
+      const adding = !ids.includes(productId);
+      const next = adding
+        ? [...ids, productId]
+        : ids.filter((id) => id !== productId);
       writeFavoriteIds(next);
+      if (adding) setPops((count) => count + 1);
     } catch {
       // Storage can be blocked. Leave the heart as it was.
     }
@@ -33,9 +37,27 @@ export function FavoriteButton({ productId }: { productId: string }) {
       aria-pressed={saved}
       aria-label={saved ? 'Убрать из избранного' : 'Добавить в избранное'}
       onClick={toggle}
-      className="text-brand-purple hover:text-brand-purple inline-flex size-11 items-center justify-center"
+      className="text-brand-purple hover:text-brand-purple relative inline-flex size-11 items-center justify-center"
     >
-      <HeartIcon filled={saved} />
+      {pops > 0 ? (
+        <m.span
+          key={`ring-${pops}`}
+          aria-hidden="true"
+          className="border-brand-purple rounded-pill pointer-events-none absolute inset-1.5 border-2"
+          initial={{ scale: 0.5, opacity: 0.8 }}
+          animate={{ scale: 1.5, opacity: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+        />
+      ) : null}
+      <m.span
+        key={pops}
+        className="inline-flex"
+        initial={pops > 0 ? { scale: 0.5 } : false}
+        animate={{ scale: 1 }}
+        transition={{ type: 'spring', stiffness: 500, damping: 12 }}
+      >
+        <HeartIcon filled={saved} />
+      </m.span>
     </button>
   );
 }

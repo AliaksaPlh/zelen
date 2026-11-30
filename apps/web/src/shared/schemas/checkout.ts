@@ -10,28 +10,13 @@ export const deliveryIntervalOptions = [
   { value: 'evening', label: 'после 20:00' },
 ] as const;
 
-export const phoneRegionOptions = [
-  { value: 'ru', label: 'Россия (+7)' },
-  { value: 'pl', label: 'Польша (+48)' },
-  { value: 'lt', label: 'Литва (+370)' },
-  { value: 'lv', label: 'Латвия (+371)' },
-  { value: 'ua', label: 'Украина (+380)' },
-  { value: 'kz', label: 'Казахстан (+7)' },
-  { value: 'other', label: 'Другая страна' },
-] as const;
-
 const intervalValues = new Set<string>(
   deliveryIntervalOptions.map((option) => option.value),
-);
-const regionValues = new Set<string>(
-  phoneRegionOptions.map((option) => option.value),
 );
 
 export const checkoutFormSchema = z
   .object({
     name: z.string(),
-    foreignPhone: z.boolean(),
-    phoneRegion: z.string(),
     phone: z.string(),
     fulfillment: z.enum(fulfillmentValues),
     address: z.string(),
@@ -48,15 +33,8 @@ export const checkoutFormSchema = z
       issue(ctx, 'name', 'Укажите имя');
     }
 
-    if (value.foreignPhone) {
-      if (!regionValues.has(value.phoneRegion)) {
-        issue(ctx, 'phoneRegion', 'Выберите страну');
-      }
-      if (!isInternationalPhone(value.phone)) {
-        issue(ctx, 'phone', 'Укажите номер телефона');
-      }
-    } else if (!isBelarusPhone(value.phone)) {
-      issue(ctx, 'phone', 'Укажите номер Беларуси, например +375 29 123-45-67');
+    if (!isPhone(value.phone)) {
+      issue(ctx, 'phone', 'Укажите номер телефона');
     }
 
     if (
@@ -109,16 +87,7 @@ function digits(value: string) {
   return value.replace(/\D/g, '');
 }
 
-function isBelarusPhone(value: string) {
+function isPhone(value: string) {
   const phone = digits(value);
-  return (
-    /^375\d{9}$/.test(phone) ||
-    /^80\d{9}$/.test(phone) ||
-    /^(25|29|33|44)\d{7}$/.test(phone)
-  );
-}
-
-function isInternationalPhone(value: string) {
-  const phone = digits(value);
-  return phone.length >= 8 && phone.length <= 15;
+  return phone.length >= 6 && phone.length <= 15;
 }
