@@ -6,6 +6,7 @@ import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
 import { Price } from '@/components/ui/price';
 import { CartLine, QuietClearButton } from '@/features/cart/cart-line';
+import { CartTotalNote } from '@/features/cart/cart-total-note';
 import { selectTotalAmount, useCartStore, type CartItem } from '@/stores/cart';
 import type { Product } from '@/shared/schemas/product';
 
@@ -104,9 +105,12 @@ export function CartDrawer({
               ))}
             </ul>
             <div className="border-brand-purple/15 flex flex-col gap-4 border-t px-5 py-4">
-              <p className="text-xl">
-                Итого <Price kopecks={total} />
-              </p>
+              <div className="flex flex-col gap-2">
+                <p className="text-xl">
+                  Итого <Price kopecks={total} />
+                </p>
+                <CartTotalNote />
+              </div>
               <Button href="/cart">Перейти в корзину</Button>
               <QuietClearButton onClick={clear} />
             </div>

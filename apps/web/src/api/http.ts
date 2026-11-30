@@ -19,6 +19,26 @@ export async function apiGet<T>(
   schema: z.ZodType<T>,
 ): Promise<T> {
   const response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL));
+  return readApi(response, schema);
+}
+
+export async function apiPost<T>(
+  path: string,
+  schema: z.ZodType<T>,
+  body: unknown,
+): Promise<T> {
+  const response = await fetch(new URL(path, env.NEXT_PUBLIC_API_URL), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return readApi(response, schema);
+}
+
+async function readApi<T>(
+  response: Response,
+  schema: z.ZodType<T>,
+): Promise<T> {
   const body: unknown = await response.json().catch(() => null);
 
   if (!response.ok) {

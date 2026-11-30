@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/ui/container';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { paymentMethods } from '@/shared/config/payment';
 import { shop } from '@/shared/config/shop';
 
 export const metadata: Metadata = {
@@ -8,12 +9,6 @@ export const metadata: Metadata = {
   description:
     'Доставка букетов по Минску, самовывоз в Зелёном Лугу и способы оплаты после подтверждения заказа.',
 };
-
-const paymentMethods = [
-  'Карта банка Беларуси',
-  'Карта другой страны',
-  'ЕРИП',
-] as const;
 
 export default function DeliveryPage() {
   return (

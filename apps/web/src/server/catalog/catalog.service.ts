@@ -14,12 +14,17 @@ export type { ProductListFilters };
 function loadProducts(): Product[] {
   const products = productListSchema.parse(productsJson);
   const slugs = new Set<string>();
+  const ids = new Set<string>();
 
   for (const product of products) {
     if (slugs.has(product.slug)) {
       throw new Error(`Duplicate product slug: ${product.slug}`);
     }
     slugs.add(product.slug);
+    if (ids.has(product.id)) {
+      throw new Error(`Duplicate product id: ${product.id}`);
+    }
+    ids.add(product.id);
 
     const bounds = priceRangeBounds[product.priceRange];
     if (!bounds) {
@@ -73,4 +78,8 @@ export function listProducts(filters?: ProductListFilters): Product[] {
 
 export function getProductBySlug(slug: string): Product | null {
   return products.find((product) => product.slug === slug) ?? null;
+}
+
+export function getProductById(id: string): Product | null {
+  return products.find((product) => product.id === id) ?? null;
 }

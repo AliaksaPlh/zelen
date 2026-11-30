@@ -25,6 +25,9 @@ test-results
 blob-report
 playwright/.cache
 
+# Order applications (personal data). Local JSON store for the MVP.
+apps/web/data/
+
 # Debug
 npm-debug.log*
 
