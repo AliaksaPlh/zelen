@@ -1,181 +1,289 @@
 [
   {
     "id": "prd_01",
-    "slug": "polevye-romashki",
-    "title": "Полевые ромашки",
-    "description": "Небольшой букет ромашек для дома или короткого визита.",
+    "slug": "khrizantema-i-anturium",
+    "title": "Хризантема и антуриум",
+    "description": "Небольшой букет в нежно-розовой упаковке с крупной хризантемой в центре.",
     "price": 6500,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "under-100",
     "images": [
       {
-        "src": "/catalog/polevye-romashki.png",
-        "alt": "Букет полевых ромашек"
+        "src": "/catalog/khrizantema-i-anturium.jpg",
+        "alt": "Букет с крупной хризантемой, антуриумом и розами в розовой упаковке"
       }
     ],
     "isAvailable": true,
-    "composition": "ромашки, зелень"
+    "composition": "хризантема, антуриум, кустовые розы, гвоздики, гревиллея"
   },
   {
     "id": "prd_02",
-    "slug": "tyulpany",
-    "title": "Тюльпаны",
-    "description": "Пятнадцать весенних тюльпанов, собранных в плотный букет.",
+    "slug": "ekzotika-v-korobke",
+    "title": "Экзотика в коробке",
+    "description": "Яркие экзотические цветы в белой коробке с ручками — удобно нести и не нужна ваза.",
     "price": 12000,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "100-150",
     "images": [
       {
-        "src": "/catalog/tyulpany.png",
-        "alt": "Букет из пятнадцати тюльпанов"
+        "src": "/catalog/ekzotika-v-korobke.jpg",
+        "alt": "Красный антуриум, протея и синий эрингиум в белой коробке"
       }
     ],
     "isAvailable": true,
-    "composition": "тюльпаны"
+    "composition": "антуриум, протея, эрингиум, гербера, кустовые розы, левкадендрон"
   },
   {
     "id": "prd_03",
-    "slug": "kustovye-rozy",
-    "title": "Кустовые розы",
-    "description": "Пышный букет кустовых роз в спокойных тонах.",
+    "slug": "georginy",
+    "title": "Георгины",
+    "description": "Пышный букет в бордово-винных тонах с георгинами и розовым эвкалиптом.",
     "price": 17500,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "150-200",
     "images": [
       {
-        "src": "/catalog/kustovye-rozy.png",
-        "alt": "Букет кустовых роз"
+        "src": "/catalog/georginy.jpg",
+        "alt": "Букет бордовых георгинов с хризантемами и розовым эвкалиптом"
       }
     ],
     "isAvailable": true,
-    "composition": "кустовые розы, эвкалипт"
+    "composition": "георгины, хризантемы, розы, эустома, эвкалипт"
   },
   {
     "id": "prd_04",
-    "slug": "piony",
-    "title": "Пионы",
-    "description": "Сезонные пионы. Сейчас этого букета нет в наличии.",
+    "slug": "bordovye-khrizantemy",
+    "title": "Бордовые хризантемы",
+    "description": "Глубокий бордовый букет с каллами и лилией. Сейчас этого букета нет в наличии.",
     "price": 23000,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "200-250",
     "images": [
       {
-        "src": "/catalog/piony.png",
-        "alt": "Букет сезонных пионов"
+        "src": "/catalog/bordovye-khrizantemy.jpg",
+        "alt": "Бордовые хризантемы, розовые каллы и лилия в бордовой упаковке"
       }
     ],
     "isAvailable": false,
-    "composition": "пионы"
+    "composition": "хризантемы, каллы, лилия, кровохлёбка, эвкалипт"
   },
   {
     "id": "prd_05",
-    "slug": "sadovyy-miks",
-    "title": "Садовый микс",
-    "description": "Сборный букет из сезонных садовых цветов.",
+    "slug": "persikovyy-miks",
+    "title": "Персиковый микс",
+    "description": "Тёплый осенний букет из гвоздик, пионовидных роз и амариллиса с ягодами шиповника.",
     "price": 29000,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "250-350",
     "images": [
       {
-        "src": "/catalog/sadovyy-miks.png",
-        "alt": "Сборный садовый букет"
+        "src": "/catalog/persikovyy-miks.jpg",
+        "alt": "Персиковый букет с гвоздиками, розами и амариллисом"
       }
     ],
     "isAvailable": true,
-    "composition": "сезонные цветы, зелень"
+    "composition": "гвоздики, пионовидные розы, амариллис, хризантемы, протея, шиповник"
   },
   {
     "id": "prd_06",
-    "slug": "avtorskiy-buket",
-    "title": "Авторский букет",
-    "description": "Крупный букет, который собираем под конкретный повод.",
+    "slug": "persikovyy-s-yagodami",
+    "title": "Большой персиковый с ягодами",
+    "description": "Крупный букет из персиковых роз и маттиолы с яркими ветками илекса.",
     "price": 42000,
     "currency": "BYN",
     "category": "bouquet",
     "priceRange": "350-plus",
     "images": [
       {
-        "src": "/catalog/avtorskiy-buket.png",
-        "alt": "Крупный авторский букет"
-      },
-      {
-        "src": "/catalog/avtorskiy-buket-2.png",
-        "alt": "Авторский букет, вид сверху"
+        "src": "/catalog/persikovyy-s-yagodami.jpg",
+        "alt": "Большой букет персиковых роз с маттиолой и красными ягодами илекса"
       }
     ],
     "isAvailable": true,
-    "composition": "сезонные цветы, зелень, сухоцветы"
+    "composition": "кустовые розы, маттиола, илекс, оксипеталум, хризантемы, эвкалипт"
   },
   {
-    "id": "prd_07",
-    "slug": "podarochnyy-nabor",
-    "title": "Подарочный набор",
-    "description": "Небольшая коробка к букету: свеча и открытка внутри.",
-    "price": 8500,
+    "id": "prd_11",
+    "slug": "georginy-i-kapusta",
+    "title": "Георгины и декоративная капуста",
+    "description": "Осенний букет в терракотовых тонах: помпонные георгины, хризантемы и кочан декоративной капусты в центре.",
+    "price": 14500,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/georginy-i-kapusta.jpg",
+        "alt": "Букет с оранжевыми георгинами, декоративной капустой и кремовыми гвоздиками"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "георгины, декоративная капуста, хризантемы, гвоздики, панникум"
+  },
+  {
+    "id": "prd_12",
+    "slug": "liliya-i-strelitsiya",
+    "title": "Лилии и стрелиции",
+    "description": "Максимально стойкий состав: лилии, антуриумы и стрелиции простоят долго.",
+    "price": 16000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "150-200",
+    "images": [
+      {
+        "src": "/catalog/liliya-i-strelitsiya.jpg",
+        "alt": "Букет из бутонов лилий, оранжевых стрелиций и зелёных антуриумов"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "лилии, стрелиции, антуриумы"
+  },
+  {
+    "id": "prd_13",
+    "slug": "yarkiy-s-orkhideey",
+    "title": "Яркий с орхидеей",
+    "description": "Сочный букет в цветной упаковке с герберами, пионовидными розами и орхидеей ванда.",
+    "price": 19000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "150-200",
+    "images": [
+      {
+        "src": "/catalog/yarkiy-s-orkhideey.jpg",
+        "alt": "Яркий букет с герберами, розами и фиолетовой орхидеей в пёстрой упаковке"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "орхидея ванда, герберы, пионовидные розы, хризантемы, гладиолус"
+  },
+  {
+    "id": "prd_14",
+    "slug": "pionovidnye-rozy-i-gvozdiki",
+    "title": "Пионовидные розы и гвоздики",
+    "description": "Лёгкий букет из нежных пионовидных роз и гвоздик с веточками лимониума.",
+    "price": 13500,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/pionovidnye-rozy-i-gvozdiki.jpg",
+        "alt": "Букет из розовых пионовидных роз, гвоздик и лимониума"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "пионовидные розы, гвоздики, лимониум"
+  },
+  {
+    "id": "prd_15",
+    "slug": "serdtse-iz-roz",
+    "title": "Сердце из роз",
+    "description": "Композиция в форме сердца из красных роз с бархатной лентой.",
+    "price": 32000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "250-350",
+    "images": [
+      {
+        "src": "/catalog/serdtse-iz-roz.jpg",
+        "alt": "Красные розы, собранные в форме сердца, с бордовой бархатной лентой"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "розы, пионовидные розы"
+  },
+  {
+    "id": "prd_16",
+    "slug": "zimnyaya-serebryanaya",
+    "title": "Зимняя композиция с серебром",
+    "description": "Новогодняя композиция в коробке: голубая пихта нобилис, серебряный антуриум и заснеженные веточки.",
+    "price": 11000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/zimnyaya-serebryanaya.jpg",
+        "alt": "Зимняя композиция из пихты нобилис с серебряным антуриумом в тёмной коробке"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "пихта нобилис, антуриум, декоративные ветки"
+  },
+  {
+    "id": "prd_17",
+    "slug": "zimnyaya-so-svechami",
+    "title": "Зимняя композиция со свечами",
+    "description": "Новогодняя композиция в бархатной коробке с красными свечами и яркими веточками.",
+    "price": 12000,
+    "currency": "BYN",
+    "category": "bouquet",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/zimnyaya-so-svechami.jpg",
+        "alt": "Композиция из пихты нобилис с красными свечами в бордовой бархатной коробке"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "пихта нобилис, свечи, декоративные ветки"
+  },
+  {
+    "id": "prd_18",
+    "slug": "keramicheskaya-vaza",
+    "title": "Керамическая ваза",
+    "description": "Ваза ручной работы с рельефными ракушками. Подойдёт к букету или как отдельный подарок.",
+    "price": 7500,
     "currency": "BYN",
     "category": "gift",
     "priceRange": "under-100",
     "images": [
       {
-        "src": "/catalog/podarochnyy-nabor.png",
-        "alt": "Подарочный набор со свечой и открыткой"
+        "src": "/catalog/keramicheskaya-vaza.jpg",
+        "alt": "Песочная керамическая ваза с ракушками рядом с чашками и свечой"
       }
     ],
-    "isAvailable": true,
-    "composition": "свеча, открытка"
+    "isAvailable": true
   },
   {
-    "id": "prd_08",
-    "slug": "aromaticheskaya-svecha",
-    "title": "Ароматическая свеча",
-    "description": "Свеча для дома. Её можно добавить к букету или подарить отдельно.",
-    "price": 4500,
+    "id": "prd_19",
+    "slug": "svechi-sparzha",
+    "title": "Свеча «Спаржа»",
+    "description": "Столовая свеча в форме побега спаржи. Есть несколько цветов.",
+    "price": 3500,
     "currency": "BYN",
     "category": "gift",
     "priceRange": "under-100",
     "images": [
       {
-        "src": "/catalog/aromaticheskaya-svecha.png",
-        "alt": "Ароматическая свеча"
+        "src": "/catalog/svechi-sparzha.jpg",
+        "alt": "Разноцветные свечи в форме спаржи в пастельных подсвечниках"
       }
     ],
     "isAvailable": true
   },
   {
     "id": "prd_09",
-    "slug": "otkrytka-s-tsvetami",
-    "title": "Открытка с цветами",
-    "description": "Открытка, которую можно вложить в заказ.",
-    "price": 1200,
+    "slug": "otkrytka-v-assortimente",
+    "title": "Открытка в ассортименте",
+    "description": "Маленькая открытка 7×7 см, которую можно вложить в букет. Дизайн выбираем из того, что есть в магазине.",
+    "price": 300,
     "currency": "BYN",
     "category": "postcard",
     "priceRange": "under-100",
     "images": [
       {
-        "src": "/catalog/otkrytka-s-tsvetami.png",
-        "alt": "Открытка с изображением цветов"
-      }
-    ],
-    "isAvailable": true
-  },
-  {
-    "id": "prd_10",
-    "slug": "otkrytka-s-prazdnikom",
-    "title": "Открытка «С праздником»",
-    "description": "Короткая праздничная открытка к букету.",
-    "price": 800,
-    "currency": "BYN",
-    "category": "postcard",
-    "priceRange": "under-100",
-    "images": [
+        "src": "/catalog/otkrytki-v-assortimente.jpg",
+        "alt": "Открытки «Слушай своё сердце», «Ты моя весна» и «Радуйся мелочам»"
+      },
       {
-        "src": "/catalog/otkrytka-s-prazdnikom.png",
-        "alt": "Праздничная открытка"
+        "src": "/catalog/otkrytki-v-assortimente-2.jpg",
+        "alt": "Открытки «Happy Birthday», «With love» и «Делай то, чего просит душа»"
       }
     ],
     "isAvailable": true
