@@ -2,8 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, m, type Variants } from 'motion/react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useForm, useWatch, type UseFormRegisterReturn } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
@@ -20,14 +19,16 @@ import {
 import { SectionHeading } from '@/components/ui/section-heading';
 import { CheckoutAddons } from '@/features/checkout/checkout-addons';
 import { CheckoutSummary } from '@/features/checkout/checkout-summary';
-import { fulfillmentOptions } from '@/features/checkout/fulfillment-options';
-import { orderErrorMessage } from '@/features/checkout/order-error';
+import { fulfillmentChoices } from '@/features/checkout/fulfillment-options';
+import { orderErrorKey } from '@/features/checkout/order-error';
+import { Link, useRouter } from '@/i18n/navigation';
 import {
   checkoutFormSchema,
-  deliveryIntervalOptions,
+  deliveryIntervals,
   fulfillmentNeedsAddress,
   fulfillmentNeedsInterval,
   type CheckoutFormValues,
+  type Fulfillment,
 } from '@/shared/schemas/checkout';
 import { useCartStore } from '@/stores/cart';
 import {
@@ -76,6 +77,12 @@ export function CheckoutForm() {
 
 function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
   const router = useRouter();
+  const t = useTranslations('checkout');
+  const errorsCopy = useTranslations('checkout.errors');
+  const orderErrors = useTranslations('checkout.orderErrors');
+  const fulfillmentCopy = useTranslations('fulfillment');
+  const intervals = useTranslations('intervals');
+  const shopCopy = useTranslations('shop');
   const patch = useCheckoutStore((state) => state.patch);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -110,7 +117,7 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
     if (!result.ok) {
       if (result.ignored) return;
       setPending(false);
-      setSubmitError(orderErrorMessage(result.error));
+      setSubmitError(orderErrors(orderErrorKey(result.error)));
       return;
     }
     rememberCartClear(result.order.id);
@@ -136,11 +143,8 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
       animate="shown"
     >
       <m.div variants={rise} className="flex flex-col gap-3">
-        <SectionHeading as="h1">Оформление заказа</SectionHeading>
-        <p className="max-w-xl">
-          Заполните данные для магазина и оформите заявку. Мы свяжемся с вами,
-          чтобы подтвердить заказ.
-        </p>
+        <SectionHeading as="h1">{t('title')}</SectionHeading>
+        <p className="max-w-xl">{t('lead')}</p>
       </m.div>
       <div className="grid w-full items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <m.form
@@ -154,25 +158,25 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
         >
           <StepCard
             index={1}
-            title="Контакты"
+            title={t('contacts')}
             done={contactFields.every((name) => !incomplete.has(name))}
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <TextControl
                 id="checkout-name"
-                label="Имя заказчика"
+                label={t('name')}
                 autoComplete="name"
-                placeholder="Как к вам обращаться"
-                error={errors.name?.message}
+                placeholder={t('namePlaceholder')}
+                error={fieldError(errorsCopy, errors.name?.message)}
                 registration={field('name')}
               />
               <TextControl
                 id="checkout-phone"
-                label="Телефон"
+                label={t('phone')}
                 type="tel"
                 autoComplete="tel"
                 placeholder="+375 29 123-45-67"
-                error={errors.phone?.message}
+                error={fieldError(errorsCopy, errors.phone?.message)}
                 registration={field('phone')}
               />
             </div>
@@ -180,7 +184,7 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
 
           <StepCard
             index={2}
-            title="Получение"
+            title={t('receiving')}
             done={receivingFields.every((name) => !incomplete.has(name))}
           >
             <fieldset
@@ -189,9 +193,15 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
                 errors.fulfillment ? 'checkout-fulfillment-error' : undefined
               }
             >
-              <legend className="mb-3 font-medium">Способ получения</legend>
+              <legend className="mb-3 font-medium">{t('method')}</legend>
               <div className="grid gap-3 sm:grid-cols-3">
-                {fulfillmentOptions.map(({ value, label, hint, Icon }) => {
+                {fulfillmentChoices.map(({ value, Icon }) => {
+                  const label = fulfillmentCopy(value);
+                  const hint = fulfillmentHint(
+                    value,
+                    fulfillmentCopy,
+                    shopCopy('address'),
+                  );
                   const selected = fulfillment === value;
                   return (
                     <label
@@ -236,31 +246,31 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
                 })}
               </div>
               <p className="text-sm">
-                С примерной стоимостью доставки можно ознакомиться на странице{' '}
-                <Link href="/delivery">Доставка и оплата</Link>.
+                {t('deliveryNote')}{' '}
+                <Link href="/delivery">{t('deliveryLink')}</Link>.
               </p>
               {errors.fulfillment ? (
                 <FieldError
                   id="checkout-fulfillment-error"
-                  message={errors.fulfillment.message}
+                  message={fieldError(errorsCopy, errors.fulfillment.message)}
                 />
               ) : null}
             </fieldset>
             <Collapse show={fulfillmentNeedsAddress(fulfillment)}>
               <TextControl
                 id="checkout-address"
-                label="Адрес"
+                label={t('address')}
                 autoComplete="street-address"
-                placeholder="Улица, дом, квартира"
-                error={errors.address?.message}
+                placeholder={t('addressPlaceholder')}
+                error={fieldError(errorsCopy, errors.address?.message)}
                 registration={field('address')}
               />
             </Collapse>
             <TextControl
               id="checkout-date"
-              label="Дата"
+              label={t('date')}
               type="date"
-              error={errors.date?.message}
+              error={fieldError(errorsCopy, errors.date?.message)}
               registration={field('date')}
             />
             <Collapse show={fulfillmentNeedsInterval(fulfillment)}>
@@ -270,45 +280,41 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
                   errors.interval ? 'checkout-interval-error' : undefined
                 }
               >
-                <legend className="mb-3 font-medium">Желаемый интервал</legend>
+                <legend className="mb-3 font-medium">{t('interval')}</legend>
                 <div className="flex flex-wrap gap-2">
-                  {deliveryIntervalOptions.map((option) => (
+                  {deliveryIntervals.map((value) => (
                     <label
-                      key={option.value}
+                      key={value}
                       className={`border-brand-purple/30 rounded-pill hover:border-brand-purple has-checked:border-brand-purple has-checked:bg-brand-purple has-checked:text-background inline-flex min-h-11 cursor-pointer items-center gap-2 border bg-white/50 px-4 transition-[background-color,color,border-color] duration-200 ${focusRing}`}
                     >
                       <input
                         type="radio"
-                        value={option.value}
+                        value={value}
                         className="sr-only"
                         {...field('interval')}
                       />
                       <ClockIcon className="size-4" />
-                      {option.label}
+                      {intervals(value)}
                     </label>
                   ))}
                 </div>
-                <p className="text-sm">
-                  Доставка согласовывается при подтверждении заказа.
-                </p>
+                <p className="text-sm">{t('intervalNote')}</p>
                 {errors.interval ? (
                   <FieldError
                     id="checkout-interval-error"
-                    message={errors.interval.message}
+                    message={fieldError(errorsCopy, errors.interval.message)}
                   />
                 ) : null}
               </fieldset>
             </Collapse>
           </StepCard>
 
-          <StepCard index={3} title="Подарок и открытка" hint="по желанию">
+          <StepCard index={3} title={t('giftTitle')} hint={t('giftHint')}>
             <label className="bg-brand-lime/25 rounded-card flex min-h-11 cursor-pointer items-center gap-4 px-4 py-3">
               <GiftIcon className="text-brand-green size-6 shrink-0" />
               <span className="flex flex-1 flex-col">
-                <span className="font-medium">В подарок</span>
-                <span className="text-ink/70 text-sm">
-                  Букет получит другой человек
-                </span>
+                <span className="font-medium">{t('gift')}</span>
+                <span className="text-ink/70 text-sm">{t('giftHelp')}</span>
               </span>
               <input
                 type="checkbox"
@@ -327,31 +333,33 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
               <div className="grid gap-5 sm:grid-cols-2">
                 <TextControl
                   id="checkout-recipient-name"
-                  label="Имя получателя"
+                  label={t('recipientName')}
                   autoComplete="name"
-                  error={errors.recipientName?.message}
+                  error={fieldError(errorsCopy, errors.recipientName?.message)}
                   registration={field('recipientName')}
                 />
                 <TextControl
                   id="checkout-recipient-phone"
-                  label="Телефон получателя"
+                  label={t('recipientPhone')}
                   type="tel"
                   autoComplete="tel"
-                  error={errors.recipientPhone?.message}
+                  error={fieldError(errorsCopy, errors.recipientPhone?.message)}
                   registration={field('recipientPhone')}
                 />
               </div>
             </Collapse>
             <PostcardControl
-              error={errors.postcard?.message}
+              label={t('postcard')}
+              placeholder={t('postcardPlaceholder')}
+              error={fieldError(errorsCopy, errors.postcard?.message)}
               registration={field('postcard')}
             />
             <TextControl
               id="checkout-comment"
-              label="Комментарий"
+              label={t('comment')}
               multiline
-              placeholder="Например, позвонить за час до доставки"
-              error={errors.comment?.message}
+              placeholder={t('commentPlaceholder')}
+              error={fieldError(errorsCopy, errors.comment?.message)}
               registration={field('comment')}
             />
           </StepCard>
@@ -362,7 +370,7 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
           >
             <p className="flex items-start gap-2 text-sm">
               <InfoIcon className="text-brand-purple mt-0.5 size-5 shrink-0" />
-              Оплата откроется, когда магазин подтвердит заказ.
+              {t('payLater')}
             </p>
             <Button
               type="submit"
@@ -375,11 +383,11 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
                     aria-hidden="true"
                     className="size-4 rounded-full border-2 border-current border-t-transparent motion-safe:animate-spin"
                   />
-                  Отправляем…
+                  {t('sending')}
                 </>
               ) : (
                 <>
-                  Отправить заявку
+                  {t('submit')}
                   <ArrowIcon className="size-5 transition-[translate] duration-300 motion-safe:group-hover/submit:translate-x-1" />
                 </>
               )}
@@ -405,7 +413,7 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
               className="group/back inline-flex min-h-11 items-center gap-2 no-underline"
             >
               <ArrowIcon className="size-4 rotate-180 transition-[translate] duration-300 motion-safe:group-hover/back:-translate-x-1" />
-              Вернуться в корзину
+              {t('back')}
             </Link>
           </m.div>
         </m.form>
@@ -419,6 +427,37 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
       </div>
     </m.div>
   );
+}
+
+const checkoutErrorCodes = [
+  'name',
+  'phone',
+  'address',
+  'date',
+  'interval',
+  'recipientName',
+  'recipientPhone',
+] as const;
+
+type CheckoutErrorCode = (typeof checkoutErrorCodes)[number];
+
+function fieldError(
+  t: (key: CheckoutErrorCode) => string,
+  message: string | undefined,
+) {
+  if (!message) return undefined;
+  return (checkoutErrorCodes as readonly string[]).includes(message)
+    ? t(message as CheckoutErrorCode)
+    : message;
+}
+
+function fulfillmentHint(
+  value: Fulfillment,
+  t: (key: 'yandexHint' | 'courierHint') => string,
+  address: string,
+) {
+  if (value === 'pickup') return address;
+  return t(value === 'yandex' ? 'yandexHint' : 'courierHint');
 }
 
 function incompleteFields(values: Partial<CheckoutFormValues>) {
@@ -620,9 +659,13 @@ function TextControl({
 }
 
 function PostcardControl({
+  label,
+  placeholder,
   error,
   registration,
 }: {
+  label: string;
+  placeholder: string;
   error?: string;
   registration: UseFormRegisterReturn;
 }) {
@@ -630,7 +673,7 @@ function PostcardControl({
 
   return (
     <label className="flex flex-col gap-2" htmlFor={id}>
-      <span className="font-medium">Текст открытки</span>
+      <span className="font-medium">{label}</span>
       <span className="has-focus-visible:outline-brand-purple border-brand-purple/20 rounded-card relative block -rotate-[0.6deg] border bg-white/80 p-4 pr-20 shadow-[0_14px_30px_-22px_rgb(92_34_67/0.6)] transition-[rotate] duration-300 focus-within:rotate-0 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
         <span
           aria-hidden="true"
@@ -641,7 +684,7 @@ function PostcardControl({
         <textarea
           id={id}
           rows={4}
-          placeholder="Ваши тёплые слова…"
+          placeholder={placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           className="postcard-lines placeholder:text-ink/40 block w-full resize-none bg-transparent focus-visible:outline-none"

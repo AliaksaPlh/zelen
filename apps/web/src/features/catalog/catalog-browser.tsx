@@ -3,6 +3,7 @@
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { m } from 'motion/react';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Suspense,
   useMemo,
@@ -29,15 +30,14 @@ import {
   sameCatalogFilters,
 } from '@/features/catalog/catalog-search';
 import { isModifiedClick } from '@/shared/lib/is-modified-click';
+import { asLocale, localePath } from '@/shared/i18n/locales';
 import {
-  categoryFilters,
-  priceRangeFilters,
-} from '@/shared/schemas/catalog-filters';
-import type {
-  Product,
-  ProductCategory,
-  ProductList,
-  ProductListFilters,
+  priceRangeSchema,
+  productCategorySchema,
+  type Product,
+  type ProductCategory,
+  type ProductList,
+  type ProductListFilters,
 } from '@/shared/schemas/product';
 
 const categoryIcons: Record<ProductCategory, typeof BouquetIcon> = {
@@ -85,12 +85,13 @@ function CatalogWithQuery({
   initialFilters,
   initialProducts,
 }: CatalogBrowserProps) {
+  const locale = asLocale(useLocale());
   const searchParams = useSearchParams();
   const search = searchParams.toString();
   const filters = useMemo(() => parseCatalogLocationSearch(search), [search]);
   const query = useQuery({
-    queryKey: productKeys.list(filters),
-    queryFn: () => fetchProducts(filters),
+    queryKey: productKeys.list(locale, filters),
+    queryFn: () => fetchProducts(locale, filters),
     initialData: sameCatalogFilters(filters, initialFilters)
       ? initialProducts
       : undefined,
@@ -131,75 +132,80 @@ function CatalogView({
   clientFilters,
   onRetry,
 }: CatalogViewProps) {
+  const t = useTranslations('catalog');
+  const common = useTranslations('common');
+  const categories = useTranslations('categories');
+  const ranges = useTranslations('priceRanges');
+  const locale = asLocale(useLocale());
   const [preview, setPreview] = useState<Product | null>(null);
   const [gridRef] = useAutoAnimate<HTMLUListElement>();
   const showEmpty = !isError && products.length === 0 && !isFetching;
   const status = isError
-    ? 'Не удалось обновить каталог.'
+    ? t('error')
     : showEmpty
-      ? 'Пока нет букетов в этом диапазоне.'
+      ? t('empty')
       : products.length === 0
-        ? 'Обновляем каталог.'
-        : `Показано товаров: ${products.length}.`;
+        ? t('loading')
+        : t('shown', { count: products.length });
+  const hrefFor = (next: ProductListFilters) =>
+    localePath(locale, catalogHref(next));
 
   return (
     <div className="flex flex-col gap-8">
       <div className="border-brand-purple/15 rounded-card flex flex-col gap-6 border bg-white/50 p-4 sm:p-5">
-        <FilterGroup legend="Тип">
+        <FilterGroup legend={t('type')}>
           <div className="flex flex-wrap gap-2">
             <TypeFilter
-              href={catalogHref(
-                catalogFilters({ priceRange: filters.priceRange }),
-              )}
+              href={hrefFor(catalogFilters({ priceRange: filters.priceRange }))}
               pressed={filters.category === undefined}
               clientFilters={clientFilters}
               icon={<GridIcon className="size-5" />}
             >
-              Все
+              {t('all')}
             </TypeFilter>
-            {categoryFilters.map((filter) => {
-              const Icon = categoryIcons[filter.value];
+            {productCategorySchema.options.map((value) => {
+              const Icon = categoryIcons[value];
               return (
                 <TypeFilter
-                  key={filter.value}
-                  href={catalogHref(
+                  key={value}
+                  href={hrefFor(
                     catalogFilters({
-                      category: filter.value,
+                      category: value,
                       priceRange: filters.priceRange,
                     }),
                   )}
-                  pressed={filters.category === filter.value}
+                  pressed={filters.category === value}
                   clientFilters={clientFilters}
                   icon={<Icon className="size-5" />}
                 >
-                  {filter.label}
+                  {categories(value)}
                 </TypeFilter>
               );
             })}
           </div>
         </FilterGroup>
-        <FilterGroup legend="Цена" hint="Br">
+        <FilterGroup legend={t('price')} hint={t('currency')}>
           <div className="bg-brand-purple/5 flex flex-wrap gap-1.5 rounded-[1.25rem] p-1.5">
             <PriceFilter
-              href={catalogHref(catalogFilters({ category: filters.category }))}
+              href={hrefFor(catalogFilters({ category: filters.category }))}
               pressed={filters.priceRange === undefined}
               clientFilters={clientFilters}
             >
-              Все
+              {t('all')}
             </PriceFilter>
-            {priceRangeFilters.map((filter) => (
+            {priceRangeSchema.options.map((value) => (
               <PriceFilter
-                key={filter.value}
-                href={catalogHref(
+                key={value}
+                href={hrefFor(
                   catalogFilters({
                     category: filters.category,
-                    priceRange: filter.value,
+                    priceRange: value,
                   }),
                 )}
-                pressed={filters.priceRange === filter.value}
+                pressed={filters.priceRange === value}
                 clientFilters={clientFilters}
               >
-                {filter.label}
+                {ranges(value)}
               </PriceFilter>
             ))}
           </div>
@@ -214,7 +220,7 @@ function CatalogView({
       </p>
       {isError && onRetry ? (
         <Button variant="secondary" onClick={onRetry}>
-          Повторить
+          {common('retry')}
         </Button>
       ) : null}
       {products.length > 0 && !isError ? (

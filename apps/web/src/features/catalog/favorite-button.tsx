@@ -1,6 +1,7 @@
 'use client';
 
 import { m } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import { useState, useSyncExternalStore } from 'react';
 import { HeartIcon } from '@/components/ui/heart-icon';
 import {
@@ -11,6 +12,7 @@ import {
 
 export function FavoriteButton({ productId }: { productId: string }) {
   const [pops, setPops] = useState(0);
+  const t = useTranslations('catalog');
   const saved = useSyncExternalStore(
     subscribeToFavorites,
     () => readFavoriteIds().includes(productId),
@@ -35,7 +37,7 @@ export function FavoriteButton({ productId }: { productId: string }) {
     <button
       type="button"
       aria-pressed={saved}
-      aria-label={saved ? 'Убрать из избранного' : 'Добавить в избранное'}
+      aria-label={saved ? t('unsave') : t('save')}
       onClick={toggle}
       className="text-brand-purple hover:text-brand-purple relative inline-flex size-11 items-center justify-center"
     >

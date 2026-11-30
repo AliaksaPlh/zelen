@@ -1,6 +1,5 @@
 import { shop } from '@/shared/config/shop';
 import {
-  deliveryIntervalOptions,
   fulfillmentNeedsInterval,
   type CheckoutFormValues,
 } from '@/shared/schemas/checkout';
@@ -35,10 +34,8 @@ export function formatShopOrderMessage(order: StoredOrder): string {
   ];
 
   if (fulfillmentNeedsInterval(customer.fulfillment)) {
-    const interval = deliveryIntervalOptions.find(
-      (option) => option.value === customer.interval,
-    );
-    if (interval) lines.push(`Интервал: ${interval.label}`);
+    const interval = shopIntervals[customer.interval];
+    if (interval) lines.push(`Интервал: ${interval}`);
   }
 
   if (customer.gift) {
@@ -51,6 +48,12 @@ export function formatShopOrderMessage(order: StoredOrder): string {
 
   return clip(lines.join('\n'));
 }
+
+const shopIntervals: Record<string, string> = {
+  morning: '9:00–12:00',
+  afternoon: '12:00–17:00',
+  evening: 'после 20:00',
+};
 
 function formatKopecks(kopecks: number): string {
   return bynFormat.format(kopecks / 100);

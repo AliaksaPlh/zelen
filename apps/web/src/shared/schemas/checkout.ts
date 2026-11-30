@@ -4,15 +4,11 @@ export const fulfillmentValues = ['yandex', 'courier', 'pickup'] as const;
 
 export type Fulfillment = (typeof fulfillmentValues)[number];
 
-export const deliveryIntervalOptions = [
-  { value: 'morning', label: '9:00–12:00' },
-  { value: 'afternoon', label: '12:00–17:00' },
-  { value: 'evening', label: 'после 20:00' },
-] as const;
+export const deliveryIntervals = ['morning', 'afternoon', 'evening'] as const;
 
-const intervalValues = new Set<string>(
-  deliveryIntervalOptions.map((option) => option.value),
-);
+export type DeliveryInterval = (typeof deliveryIntervals)[number];
+
+const intervalValues = new Set<string>(deliveryIntervals);
 
 export const checkoutFormSchema = z
   .object({
@@ -30,37 +26,37 @@ export const checkoutFormSchema = z
   })
   .superRefine((value, ctx) => {
     if (value.name.trim() === '') {
-      issue(ctx, 'name', 'Укажите имя');
+      issue(ctx, 'name', 'name');
     }
 
     if (!isPhone(value.phone)) {
-      issue(ctx, 'phone', 'Укажите номер телефона');
+      issue(ctx, 'phone', 'phone');
     }
 
     if (
       fulfillmentNeedsAddress(value.fulfillment) &&
       value.address.trim() === ''
     ) {
-      issue(ctx, 'address', 'Укажите адрес доставки');
+      issue(ctx, 'address', 'address');
     }
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value.date)) {
-      issue(ctx, 'date', 'Укажите дату');
+      issue(ctx, 'date', 'date');
     }
 
     if (
       fulfillmentNeedsInterval(value.fulfillment) &&
       !intervalValues.has(value.interval)
     ) {
-      issue(ctx, 'interval', 'Выберите интервал');
+      issue(ctx, 'interval', 'interval');
     }
 
     if (value.gift) {
       if (value.recipientName.trim() === '') {
-        issue(ctx, 'recipientName', 'Укажите имя получателя');
+        issue(ctx, 'recipientName', 'recipientName');
       }
       if (digits(value.recipientPhone).length < 6) {
-        issue(ctx, 'recipientPhone', 'Укажите телефон получателя');
+        issue(ctx, 'recipientPhone', 'recipientPhone');
       }
     }
   });

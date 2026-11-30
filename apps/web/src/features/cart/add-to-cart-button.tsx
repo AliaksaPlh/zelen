@@ -1,6 +1,7 @@
 'use client';
 
 import { m } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import { getImageProps } from 'next/image';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,7 @@ export function AddToCartButton({ product }: { product: Product }) {
     return unsubscribe;
   }, []);
 
+  const t = useTranslations('common');
   const added = hydrated && inCart;
 
   return (
@@ -44,7 +46,7 @@ export function AddToCartButton({ product }: { product: Product }) {
         transition={{ type: 'spring', stiffness: 420, damping: 24 }}
       >
         {added ? <CheckIcon animate={justAdded} /> : null}
-        {added ? 'В корзине' : 'В корзину'}
+        {added ? t('inCart') : t('addToCart')}
       </m.span>
     </Button>
   );

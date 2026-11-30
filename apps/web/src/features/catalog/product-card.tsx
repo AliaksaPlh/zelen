@@ -1,6 +1,7 @@
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Price } from '@/components/ui/price';
+import { Link } from '@/i18n/navigation';
 import { isModifiedClick } from '@/shared/lib/is-modified-click';
 import type { Product } from '@/shared/schemas/product';
 
@@ -15,6 +16,7 @@ export function ProductCard({
   headingLevel?: 'h2' | 'h3';
   onPreview?: (product: Product) => void;
 }) {
+  const t = useTranslations('common');
   const image = product.images[0];
 
   return (
@@ -49,7 +51,7 @@ export function ProductCard({
           ) : null}
           {product.isAvailable ? null : (
             <span className="bg-brand-purple text-background rounded-pill absolute top-3 left-3 px-3 py-1 text-sm leading-5">
-              Нет в наличии
+              {t('soldOut')}
             </span>
           )}
         </div>

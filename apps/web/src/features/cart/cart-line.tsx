@@ -1,12 +1,24 @@
 'use client';
 
 import { m } from 'motion/react';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Price } from '@/components/ui/price';
+import { Link } from '@/i18n/navigation';
 import type { CartItem } from '@/stores/cart';
+
+export function withCatalogTitle(
+  item: CartItem,
+  products: { id: string; title: string }[] | undefined,
+): CartItem {
+  const title = products?.find(
+    (product) => product.id === item.productId,
+  )?.title;
+  if (!title || title === item.title) return item;
+  return { ...item, title };
+}
 
 export function CartLine({
   item,
@@ -23,6 +35,9 @@ export function CartLine({
   onIncrease: () => void;
   onRemove: () => void;
 }) {
+  const t = useTranslations('cart');
+  const common = useTranslations('common');
+
   return (
     <m.li
       className="border-brand-purple/15 flex gap-4 border-b py-5 last:border-b-0"
@@ -55,21 +70,21 @@ export function CartLine({
           />
         </div>
         <p className="text-ink/70 text-sm">
-          Цена <Price kopecks={item.price} />
+          {t('unitPrice')} <Price kopecks={item.price} />
         </p>
         {unavailable ? (
-          <p className="text-sm font-medium">Сейчас нет в наличии.</p>
+          <p className="text-sm font-medium">{t('unavailable')}</p>
         ) : null}
         <div className="mt-auto flex items-center gap-2">
           <QuantityButton
-            label="Уменьшить количество"
+            label={t('decrease')}
             disabled={item.quantity <= 1}
             onClick={onDecrease}
           >
             −
           </QuantityButton>
           <RollingQuantity value={item.quantity} />
-          <QuantityButton label="Увеличить количество" onClick={onIncrease}>
+          <QuantityButton label={t('increase')} onClick={onIncrease}>
             +
           </QuantityButton>
           <button
@@ -77,7 +92,7 @@ export function CartLine({
             onClick={onRemove}
             className="text-ink/55 hover:text-brand-purple ml-auto text-sm underline underline-offset-4"
           >
-            Удалить
+            {common('remove')}
           </button>
         </div>
       </div>
@@ -86,13 +101,15 @@ export function CartLine({
 }
 
 export function QuietClearButton({ onClick }: { onClick: () => void }) {
+  const t = useTranslations('common');
+
   return (
     <button
       type="button"
       onClick={onClick}
       className="text-ink/55 hover:text-brand-purple decoration-ink/30 w-fit text-sm underline underline-offset-4"
     >
-      Очистить
+      {t('clear')}
     </button>
   );
 }

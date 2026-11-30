@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { Bloom } from '@/components/ui/bloom';
 import { Button } from '@/components/ui/button';
 import { riseIn } from '@/shared/lib/rise-in';
@@ -5,6 +6,9 @@ import { riseIn } from '@/shared/lib/rise-in';
 const title = 'zéleń';
 
 export function HomeHero() {
+  const t = useTranslations('home');
+  const common = useTranslations('common');
+  const nav = useTranslations('nav');
   const letters = Array.from(title.normalize('NFC'));
 
   return (
@@ -14,7 +18,7 @@ export function HomeHero() {
           className="rise-in text-brand-green text-sm font-medium tracking-[0.2em] uppercase"
           style={riseIn(0)}
         >
-          Flowers & gifts
+          {t('eyebrow')}
         </p>
         <h1 className="text-brand-purple mt-3 text-6xl sm:text-7xl lg:text-8xl">
           <span className="sr-only">{title}</span>
@@ -34,24 +38,23 @@ export function HomeHero() {
           className="rise-in mt-6 max-w-xl text-lg"
           style={riseIn(letters.length + 2)}
         >
-          Авторские букеты и цветочные композиции из сезонных и экзотических
-          цветов. Создаём красоту, которая говорит без слов.
+          {t('lead')}
         </p>
         <p
           className="rise-in text-brand-green mt-4 text-sm font-medium"
           style={riseIn(letters.length + 3)}
         >
-          Доставка по Минску · Самовывоз
+          {t('delivery')}
         </p>
         <div
           className="rise-in mt-8 flex flex-wrap gap-3"
           style={riseIn(letters.length + 4)}
         >
           <Button href="/catalog" arrow>
-            Смотреть букеты
+            {common('browse')}
           </Button>
           <Button href="/delivery" variant="secondary">
-            Доставка и оплата
+            {nav('delivery')}
           </Button>
         </div>
       </div>

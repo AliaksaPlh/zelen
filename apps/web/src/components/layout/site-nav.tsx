@@ -1,15 +1,15 @@
 'use client';
 
 import { m } from 'motion/react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
+import { Link, usePathname } from '@/i18n/navigation';
 
 const links = [
-  { href: '/', label: 'Главная' },
-  { href: '/catalog', label: 'Каталог' },
-  { href: '/delivery', label: 'Доставка и оплата' },
-  { href: '/contacts', label: 'Контакты' },
+  { href: '/', label: 'home' },
+  { href: '/catalog', label: 'catalog' },
+  { href: '/delivery', label: 'delivery' },
+  { href: '/contacts', label: 'contacts' },
 ] as const;
 
 function isCurrent(pathname: string, href: string) {
@@ -18,6 +18,7 @@ function isCurrent(pathname: string, href: string) {
 }
 
 export function SiteNav() {
+  const t = useTranslations('nav');
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -62,7 +63,7 @@ export function SiteNav() {
         <button
           type="button"
           className="bg-ink/30 absolute inset-x-0 top-full z-30 h-dvh md:hidden"
-          aria-label="Закрыть меню"
+          aria-label={t('closeMenu')}
           onClick={closeMenu}
         />
       ) : null}
@@ -74,14 +75,12 @@ export function SiteNav() {
         aria-controls={panelId}
         onClick={() => setOpenPath(open ? null : pathname)}
       >
-        <span className="sr-only">
-          {open ? 'Закрыть меню' : 'Открыть меню'}
-        </span>
+        <span className="sr-only">{open ? t('closeMenu') : t('openMenu')}</span>
         <MenuIcon open={open} />
       </button>
       <nav
         id={panelId}
-        aria-label="Основное меню"
+        aria-label={t('menu')}
         onMouseLeave={() => setHovered(null)}
         className={
           open
@@ -117,7 +116,7 @@ export function SiteNav() {
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                 />
               ) : null}
-              {link.label}
+              {t(link.label)}
             </Link>
           );
         })}

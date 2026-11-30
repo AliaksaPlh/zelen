@@ -2,13 +2,19 @@
 
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
 import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { CartLine, QuietClearButton } from '@/features/cart/cart-line';
+import {
+  CartLine,
+  QuietClearButton,
+  withCatalogTitle,
+} from '@/features/cart/cart-line';
 import { CartTotalNote } from '@/features/cart/cart-total-note';
+import { asLocale } from '@/shared/i18n/locales';
 import { selectTotalAmount, useCartStore, type CartItem } from '@/stores/cart';
 import type { Product } from '@/shared/schemas/product';
 
@@ -27,10 +33,13 @@ export function CartDrawer({
   const removeItem = useCartStore((state) => state.removeItem);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const clear = useCartStore((state) => state.clear);
+  const t = useTranslations('cart');
+  const common = useTranslations('common');
+  const locale = asLocale(useLocale());
   const total = useCartStore(selectTotalAmount);
   const catalog = useQuery({
-    queryKey: productKeys.list(),
-    queryFn: () => fetchProducts(),
+    queryKey: productKeys.list(locale),
+    queryFn: () => fetchProducts(locale),
     enabled: open && hydrated && items.length > 0,
   });
 
@@ -73,11 +82,11 @@ export function CartDrawer({
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between px-5 py-3">
           <h2 id={titleId} className="font-display text-2xl font-semibold">
-            Корзина
+            {t('title')}
           </h2>
           <button
             type="button"
-            aria-label="Закрыть"
+            aria-label={common('close')}
             className="text-ink hover:text-brand-purple inline-flex size-11 items-center justify-center"
             onClick={() => dialogRef.current?.close()}
           >
@@ -86,9 +95,9 @@ export function CartDrawer({
         </div>
         {!hydrated ? null : items.length === 0 ? (
           <div className="px-5 pb-6">
-            <EmptyState message="В корзине пока пусто.">
+            <EmptyState message={t('empty')}>
               <Button href="/catalog" arrow>
-                Смотреть букеты
+                {common('browse')}
               </Button>
             </EmptyState>
           </div>
@@ -101,7 +110,7 @@ export function CartDrawer({
               {items.map((item, index) => (
                 <CartLine
                   key={item.productId}
-                  item={item}
+                  item={withCatalogTitle(item, catalog.data)}
                   index={index}
                   unavailable={unavailable.has(item.productId)}
                   onDecrease={() =>
@@ -117,12 +126,12 @@ export function CartDrawer({
             <div className="border-brand-purple/15 flex flex-col gap-4 border-t px-5 py-4">
               <div className="flex flex-col gap-2">
                 <p className="text-xl">
-                  Итого <AnimatedPrice kopecks={total} />
+                  {common('total')} <AnimatedPrice kopecks={total} />
                 </p>
                 <CartTotalNote />
               </div>
               <Button href="/cart" arrow>
-                Перейти в корзину
+                {t('toCart')}
               </Button>
               <QuietClearButton onClick={clear} />
             </div>

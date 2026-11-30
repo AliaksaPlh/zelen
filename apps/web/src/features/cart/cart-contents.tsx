@@ -2,14 +2,20 @@
 
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
 import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { InfoIcon } from '@/components/ui/line-icons';
-import { CartLine, QuietClearButton } from '@/features/cart/cart-line';
+import {
+  CartLine,
+  QuietClearButton,
+  withCatalogTitle,
+} from '@/features/cart/cart-line';
 import { CartTotalNote } from '@/features/cart/cart-total-note';
+import { asLocale } from '@/shared/i18n/locales';
 import { selectTotalAmount, useCartStore, type CartItem } from '@/stores/cart';
 import type { Product } from '@/shared/schemas/product';
 
@@ -20,10 +26,13 @@ export function CartContents() {
   const removeItem = useCartStore((state) => state.removeItem);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const clear = useCartStore((state) => state.clear);
+  const t = useTranslations('cart');
+  const common = useTranslations('common');
+  const locale = asLocale(useLocale());
   const total = useCartStore(selectTotalAmount);
   const catalog = useQuery({
-    queryKey: productKeys.list(),
-    queryFn: () => fetchProducts(),
+    queryKey: productKeys.list(locale),
+    queryFn: () => fetchProducts(locale),
     enabled: hydrated && items.length > 0,
   });
 
@@ -39,9 +48,9 @@ export function CartContents() {
 
   if (items.length === 0) {
     return (
-      <EmptyState message="В корзине пока пусто.">
+      <EmptyState message={t('empty')}>
         <Button href="/catalog" arrow>
-          Смотреть букеты
+          {common('browse')}
         </Button>
       </EmptyState>
     );
@@ -60,7 +69,7 @@ export function CartContents() {
         {items.map((item, index) => (
           <CartLine
             key={item.productId}
-            item={item}
+            item={withCatalogTitle(item, catalog.data)}
             index={index}
             unavailable={unavailable.has(item.productId)}
             onDecrease={() => setQuantity(item.productId, item.quantity - 1)}
@@ -70,9 +79,9 @@ export function CartContents() {
         ))}
       </ul>
       <aside className="border-brand-purple/15 rounded-card flex flex-col gap-5 border bg-white/60 p-5 shadow-[0_24px_48px_-36px_rgb(92_34_67/0.7)] lg:sticky lg:top-24">
-        <h2 className="font-display text-2xl font-semibold">Ваш заказ</h2>
+        <h2 className="font-display text-2xl font-semibold">{t('yours')}</h2>
         <div className="border-brand-purple/30 flex items-baseline justify-between gap-3 border-t border-dashed pt-4">
-          <span className="text-lg">Итого</span>
+          <span className="text-lg">{common('total')}</span>
           <AnimatedPrice
             kopecks={total}
             className="font-display text-brand-purple text-2xl"
@@ -81,7 +90,7 @@ export function CartContents() {
         <CartTotalNote />
         <CartNotice catalog={catalog} unavailable={unavailable.size > 0} />
         <Button href="/checkout" disabled={checkoutBlocked} arrow>
-          Оформить заказ
+          {t('checkout')}
         </Button>
         <QuietClearButton onClick={clear} />
       </aside>
@@ -96,26 +105,28 @@ function CartNotice({
   catalog: { isError: boolean; isPending: boolean; refetch: () => unknown };
   unavailable: boolean;
 }) {
+  const t = useTranslations('cart');
+  const common = useTranslations('common');
+
   if (catalog.isError) {
     return (
       <div className="flex flex-col items-start gap-3">
-        <p>Не удалось проверить наличие.</p>
+        <p>{t('stockError')}</p>
         <Button variant="secondary" onClick={() => void catalog.refetch()}>
-          Повторить
+          {common('retry')}
         </Button>
       </div>
     );
   }
 
-  if (catalog.isPending) return <p>Проверяем наличие.</p>;
+  if (catalog.isPending) return <p>{t('stockPending')}</p>;
 
   if (!unavailable) return null;
 
   return (
     <p className="bg-brand-purple/10 rounded-card flex items-start gap-2 p-3 text-sm">
-      <InfoIcon className="text-brand-purple mt-0.5 size-5 shrink-0" />В корзине
-      есть товар, которого сейчас нет в наличии. Уберите его, чтобы оформить
-      заказ.
+      <InfoIcon className="text-brand-purple mt-0.5 size-5 shrink-0" />
+      {t('stockBlocked')}
     </p>
   );
 }

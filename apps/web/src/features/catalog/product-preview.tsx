@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AddToCartButton } from '@/features/cart/add-to-cart-button';
@@ -7,7 +8,6 @@ import { FavoriteButton } from '@/features/catalog/favorite-button';
 import { Button } from '@/components/ui/button';
 import { ArrowIcon } from '@/components/ui/line-icons';
 import { Price } from '@/components/ui/price';
-import { categoryLabels } from '@/shared/schemas/catalog-filters';
 import type { Product } from '@/shared/schemas/product';
 
 export function ProductPreview({
@@ -21,6 +21,9 @@ export function ProductPreview({
   const titleId = useId();
   const [index, setIndex] = useState(0);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const t = useTranslations('catalog');
+  const common = useTranslations('common');
+  const categories = useTranslations('categories');
   const image = product.images[index];
   const several = product.images.length > 1;
 
@@ -77,14 +80,14 @@ export function ProductPreview({
             {several ? (
               <>
                 <PhotoStep
-                  label="Предыдущее фото"
+                  label={t('previousPhoto')}
                   className="left-3"
                   onClick={() => show(index - 1)}
                 >
                   <ArrowIcon className="size-5 rotate-180" />
                 </PhotoStep>
                 <PhotoStep
-                  label="Следующее фото"
+                  label={t('nextPhoto')}
                   className="right-3"
                   onClick={() => show(index + 1)}
                 >
@@ -99,7 +102,7 @@ export function ProductPreview({
                 <li key={item.src} className="shrink-0">
                   <button
                     type="button"
-                    aria-label={`Фото ${itemIndex + 1}`}
+                    aria-label={t('photo', { index: itemIndex + 1 })}
                     aria-current={itemIndex === index ? 'true' : undefined}
                     onClick={() => setIndex(itemIndex)}
                     className={`relative size-16 overflow-hidden rounded-xl ${
@@ -124,11 +127,11 @@ export function ProductPreview({
 
         <div className="flex min-h-0 min-w-0 flex-col gap-4 overflow-y-auto p-5 md:h-full md:p-8 md:pt-16">
           <p className="text-brand-green text-xs font-medium tracking-[0.18em] uppercase">
-            {categoryLabels[product.category]}
+            {categories(product.category)}
           </p>
           {product.isAvailable ? null : (
             <p className="bg-brand-purple text-background rounded-pill w-fit px-3 py-1 text-sm leading-5">
-              Нет в наличии
+              {common('soldOut')}
             </p>
           )}
           <h2
@@ -141,7 +144,9 @@ export function ProductPreview({
           <p>{product.description}</p>
           {product.composition ? (
             <p className="text-ink/75 text-sm">
-              <span className="text-ink font-medium">Состав. </span>
+              <span className="text-ink font-medium">
+                {t('compositionInline')}{' '}
+              </span>
               {product.composition}
             </p>
           ) : null}
@@ -149,14 +154,14 @@ export function ProductPreview({
             <FavoriteButton productId={product.id} />
             <AddToCartButton product={product} />
             <Button href={`/catalog/${product.slug}`} variant="secondary" arrow>
-              Подробнее
+              {t('more')}
             </Button>
           </div>
         </div>
       </div>
       <button
         type="button"
-        aria-label="Закрыть"
+        aria-label={common('close')}
         className="bg-background/85 text-ink hover:text-brand-purple absolute top-3 right-3 z-20 inline-flex size-11 items-center justify-center rounded-full shadow-sm backdrop-blur-sm"
         onClick={() => dialogRef.current?.close()}
       >

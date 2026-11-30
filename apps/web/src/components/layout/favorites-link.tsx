@@ -1,7 +1,7 @@
 'use client';
 
 import { m } from 'motion/react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { HeartIcon } from '@/components/ui/heart-icon';
 import {
@@ -10,6 +10,7 @@ import {
   readFavoriteIds,
   subscribeToFavorites,
 } from '@/features/catalog/favorites-storage';
+import { Link } from '@/i18n/navigation';
 
 export function FavoritesLink() {
   const [pops, setPops] = useState(0);
@@ -18,6 +19,7 @@ export function FavoritesLink() {
     getFavoriteIdsSnapshot,
     getServerFavoriteIds,
   );
+  const t = useTranslations('header');
   const count = ids.length;
 
   useEffect(() => {
@@ -32,7 +34,7 @@ export function FavoritesLink() {
   return (
     <Link
       href="/favorites"
-      aria-label={count > 0 ? favoritesLabel(count) : 'Избранное'}
+      aria-label={count > 0 ? t('favoritesCount', { count }) : t('favorites')}
       className="pressable text-brand-purple hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
     >
       <m.span
@@ -57,16 +59,4 @@ export function FavoritesLink() {
       ) : null}
     </Link>
   );
-}
-
-function favoritesLabel(count: number) {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  const word =
-    mod10 === 1 && mod100 !== 11
-      ? 'товар'
-      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
-        ? 'товара'
-        : 'товаров';
-  return `Избранное, ${count} ${word}`;
 }

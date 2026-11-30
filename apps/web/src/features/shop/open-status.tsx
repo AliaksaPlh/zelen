@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 import { shop } from '@/shared/config/shop';
 
@@ -57,6 +58,7 @@ export function OpenStatus({
 }: {
   tone?: keyof typeof toneClass;
 }) {
+  const t = useTranslations('shop');
   const open = useSyncExternalStore(subscribeToMinute, isOpenNow, () => null);
   if (!hoursMatch) return null;
 
@@ -82,8 +84,8 @@ export function OpenStatus({
         />
       </span>
       {open
-        ? `Сейчас открыто, до ${closeHour}:${closeMinute}`
-        : `Сейчас закрыто, откроемся в ${openHour}:${openMinute}`}
+        ? t('openUntil', { time: `${closeHour}:${closeMinute}` })
+        : t('closedUntil', { time: `${openHour}:${openMinute}` })}
     </p>
   );
 }

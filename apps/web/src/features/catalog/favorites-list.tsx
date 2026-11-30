@@ -3,8 +3,8 @@
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { useQuery } from '@tanstack/react-query';
 import { m } from 'motion/react';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useSyncExternalStore } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ import {
   writeFavoriteIds,
 } from '@/features/catalog/favorites-storage';
 import { FavoriteButton } from '@/features/catalog/favorite-button';
+import { Link } from '@/i18n/navigation';
+import { asLocale } from '@/shared/i18n/locales';
 
 export function FavoritesList() {
   const [listRef] = useAutoAnimate<HTMLUListElement>();
@@ -25,10 +27,13 @@ export function FavoritesList() {
     getFavoriteIdsSnapshot,
     getServerFavoriteIds,
   );
+  const t = useTranslations('favorites');
+  const common = useTranslations('common');
+  const locale = asLocale(useLocale());
   const ready = ids !== getServerFavoriteIds();
   const query = useQuery({
-    queryKey: productKeys.list(),
-    queryFn: () => fetchProducts(),
+    queryKey: productKeys.list(locale),
+    queryFn: () => fetchProducts(locale),
     enabled: ready && ids.length > 0,
   });
 
@@ -36,9 +41,9 @@ export function FavoritesList() {
 
   if (ids.length === 0) {
     return (
-      <EmptyState message="В избранном пока пусто.">
+      <EmptyState message={t('empty')}>
         <Button href="/catalog" arrow>
-          Смотреть букеты
+          {common('browse')}
         </Button>
       </EmptyState>
     );
@@ -47,9 +52,9 @@ export function FavoritesList() {
   if (query.isError) {
     return (
       <div className="mt-4 flex flex-col items-start gap-6">
-        <p>Не удалось открыть избранное.</p>
+        <p>{t('error')}</p>
         <Button variant="secondary" onClick={() => void query.refetch()}>
-          Повторить
+          {common('retry')}
         </Button>
         <ClearFavoritesButton />
       </div>
@@ -59,7 +64,7 @@ export function FavoritesList() {
   if (query.isPending || !query.data) {
     return (
       <div className="mt-4 flex flex-col items-start gap-6">
-        <p>Загружаем избранное.</p>
+        <p>{t('loading')}</p>
       </div>
     );
   }
@@ -72,9 +77,9 @@ export function FavoritesList() {
 
   if (products.length === 0) {
     return (
-      <EmptyState message="В избранном пока пусто.">
+      <EmptyState message={t('empty')}>
         <Button href="/catalog" arrow>
-          Смотреть букеты
+          {common('browse')}
         </Button>
         <ClearFavoritesButton />
       </EmptyState>
@@ -131,13 +136,15 @@ export function FavoritesList() {
 }
 
 function ClearFavoritesButton() {
+  const common = useTranslations('common');
+
   return (
     <button
       type="button"
       onClick={() => writeFavoriteIds([])}
       className="text-ink/55 hover:text-brand-purple decoration-ink/30 self-center text-sm underline underline-offset-4"
     >
-      Очистить
+      {common('clear')}
     </button>
   );
 }

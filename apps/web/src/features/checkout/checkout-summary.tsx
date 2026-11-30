@@ -1,15 +1,19 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { AnimatePresence, m } from 'motion/react';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { fetchProducts, productKeys } from '@/api/products';
 import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Price } from '@/components/ui/price';
+import { withCatalogTitle } from '@/features/cart/cart-line';
 import {
   formatOrderDate,
-  fulfillmentLabel,
-  intervalLabel,
+  isDeliveryInterval,
 } from '@/features/checkout/fulfillment-options';
+import { asLocale } from '@/shared/i18n/locales';
 import { fulfillmentNeedsInterval } from '@/shared/schemas/checkout';
 import { selectTotalAmount, useCartStore, type CartItem } from '@/stores/cart';
 import { useCheckoutStore } from '@/stores/checkout';
@@ -20,11 +24,22 @@ export function CheckoutSummary({ className }: { className?: string }) {
   const fulfillment = useCheckoutStore((state) => state.fulfillment);
   const date = useCheckoutStore((state) => state.date);
   const interval = useCheckoutStore((state) => state.interval);
+  const t = useTranslations('checkout');
+  const cart = useTranslations('cart');
+  const common = useTranslations('common');
+  const fulfillmentCopy = useTranslations('fulfillment');
+  const intervals = useTranslations('intervals');
+  const locale = asLocale(useLocale());
+  const catalog = useQuery({
+    queryKey: productKeys.list(locale),
+    queryFn: () => fetchProducts(locale),
+  });
   const [listRef] = useAutoAnimate<HTMLUListElement>();
-  const dateText = date ? formatOrderDate(date) : null;
-  const intervalText = fulfillmentNeedsInterval(fulfillment)
-    ? intervalLabel(interval)
-    : undefined;
+  const dateText = date ? formatOrderDate(date, locale) : null;
+  const intervalText =
+    fulfillmentNeedsInterval(fulfillment) && isDeliveryInterval(interval)
+      ? intervals(interval)
+      : undefined;
 
   return (
     <aside
@@ -35,16 +50,22 @@ export function CheckoutSummary({ className }: { className?: string }) {
         .filter(Boolean)
         .join(' ')}
     >
-      <h2 className="font-display text-2xl font-semibold">Ваш заказ</h2>
+      <h2 className="font-display text-2xl font-semibold">{cart('yours')}</h2>
       <ul ref={listRef} className="flex flex-col gap-4">
         {items.map((item) => (
-          <SummaryLine key={item.productId} item={item} />
+          <SummaryLine
+            key={item.productId}
+            item={withCatalogTitle(item, catalog.data)}
+          />
         ))}
       </ul>
       <dl className="border-brand-purple/30 flex flex-col gap-2 border-t border-dashed pt-4 text-sm">
-        <SummaryRow label="Получение" value={fulfillmentLabel(fulfillment)} />
         <SummaryRow
-          label="Дата"
+          label={t('receiving')}
+          value={fulfillmentCopy(fulfillment)}
+        />
+        <SummaryRow
+          label={t('date')}
           value={
             dateText
               ? [dateText, intervalText].filter(Boolean).join(', ')
@@ -53,15 +74,13 @@ export function CheckoutSummary({ className }: { className?: string }) {
         />
       </dl>
       <div className="border-brand-purple/30 flex items-baseline justify-between gap-3 border-t border-dashed pt-4">
-        <span className="text-lg">Итого</span>
+        <span className="text-lg">{common('total')}</span>
         <AnimatedPrice
           kopecks={total}
           className="font-display text-brand-purple text-2xl"
         />
       </div>
-      <p className="text-ink/70 -mt-2 text-sm">
-        Стоимость доставки в сумму не входит.
-      </p>
+      <p className="text-ink/70 -mt-2 text-sm">{t('deliveryExcluded')}</p>
     </aside>
   );
 }

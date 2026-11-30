@@ -1,15 +1,15 @@
+import { useLocale } from 'next-intl';
 import type { ReactNode } from 'react';
-
-const bynFormat = new Intl.NumberFormat('ru-BY', {
-  style: 'currency',
-  currency: 'BYN',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+import { asLocale, type Locale } from '@/shared/i18n/locales';
 
 // Integer kopecks, same unit as the product schema. 15050 → "150,50 Br".
-export function formatPrice(kopecks: number): string {
-  return bynFormat.format(kopecks / 100);
+export function formatPrice(kopecks: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale === 'ru' ? 'ru-BY' : 'en', {
+    style: 'currency',
+    currency: 'BYN',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(kopecks / 100);
 }
 
 type PriceProps = {
@@ -18,5 +18,6 @@ type PriceProps = {
 };
 
 export function Price({ kopecks, className }: PriceProps): ReactNode {
-  return <span className={className}>{formatPrice(kopecks)}</span>;
+  const locale = asLocale(useLocale());
+  return <span className={className}>{formatPrice(kopecks, locale)}</span>;
 }

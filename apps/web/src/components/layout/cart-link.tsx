@@ -1,9 +1,10 @@
 'use client';
 
 import { m } from 'motion/react';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { CartDrawer } from '@/features/cart/cart-drawer';
+import { Link } from '@/i18n/navigation';
 import { selectTotalQuantity, useCartStore } from '@/stores/cart';
 
 export function CartLink() {
@@ -32,6 +33,7 @@ export function CartLink() {
     [],
   );
 
+  const t = useTranslations('header');
   const count = hydrated ? quantity : 0;
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -53,7 +55,7 @@ export function CartLink() {
       <Link
         href="/cart"
         data-cart-target
-        aria-label={hydrated ? cartLabel(count) : 'Корзина'}
+        aria-label={hydrated ? t('cartCount', { count }) : t('cart')}
         className="pressable text-ink hover:text-brand-purple relative inline-flex size-11 items-center justify-center no-underline"
         onClick={onClick}
       >
@@ -71,18 +73,6 @@ export function CartLink() {
       <CartDrawer open={open} onClose={() => setOpen(false)} />
     </>
   );
-}
-
-function cartLabel(count: number) {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  const word =
-    mod10 === 1 && mod100 !== 11
-      ? 'товар'
-      : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
-        ? 'товара'
-        : 'товаров';
-  return `Корзина, ${count} ${word}`;
 }
 
 function CartIcon() {

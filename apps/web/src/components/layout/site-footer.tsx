@@ -1,23 +1,28 @@
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { BackToTop } from '@/components/layout/back-to-top';
 import { FooterWordmark } from '@/components/layout/footer-wordmark';
 import { ClockIcon, InstagramIcon, PinIcon } from '@/components/ui/line-icons';
 import { Wave } from '@/components/ui/wave';
 import { OpenStatus } from '@/features/shop/open-status';
+import { Link } from '@/i18n/navigation';
 import { shop, shopMapUrl } from '@/shared/config/shop';
 
 const footerLinks = [
-  { href: '/catalog', label: 'Каталог' },
-  { href: '/delivery', label: 'Доставка и оплата' },
-  { href: '/cart', label: 'Корзина' },
+  { href: '/catalog', label: 'catalog' },
+  { href: '/delivery', label: 'delivery' },
+  { href: '/cart', label: 'cart' },
 ] as const;
 
 const linkClass =
   'text-background/80 hover:text-brand-lime bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-left-bottom bg-no-repeat no-underline transition-[color,background-size] duration-300 hover:bg-size-[100%_1px]';
 
 export function SiteFooter() {
+  const t = useTranslations('footer');
+  const nav = useTranslations('nav');
+  const shopCopy = useTranslations('shop');
+
   return (
     <footer className="[&_:focus-visible]:outline-brand-lime mt-auto">
       <div
@@ -45,18 +50,17 @@ export function SiteFooter() {
               <span className="font-display text-2xl">zéleń</span>
             </Link>
             <p className="text-background/75 max-w-xs text-sm">
-              Авторские букеты и цветочные композиции. Доставка по Минску и
-              самовывоз в {shop.districtIn}.
+              {t('blurb', { district: shopCopy('districtIn') })}
             </p>
           </div>
 
-          <FooterColumn title="Магазин">
-            <nav aria-label="Ссылки в подвале">
+          <FooterColumn title={t('shop')}>
+            <nav aria-label={t('links')}>
               <ul className="flex flex-col gap-2">
                 {footerLinks.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className={linkClass}>
-                      {link.label}
+                      {link.label === 'cart' ? t('cart') : nav(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -64,7 +68,7 @@ export function SiteFooter() {
             </nav>
           </FooterColumn>
 
-          <FooterColumn title="Контакты">
+          <FooterColumn title={t('contacts')}>
             <address className="flex flex-col gap-3 not-italic">
               <a
                 href={shopMapUrl()}
@@ -73,7 +77,7 @@ export function SiteFooter() {
                 className="group/row text-background/80 hover:text-brand-lime flex items-start gap-3 no-underline"
               >
                 <PinIcon className="text-brand-lime mt-0.5 size-5 shrink-0 transition-[translate] duration-300 motion-safe:group-hover/row:-translate-y-0.5" />
-                {shop.address}
+                {shopCopy('address')}
               </a>
               <div className="flex items-start gap-3">
                 <ClockIcon className="text-brand-lime mt-0.5 size-5 shrink-0" />
@@ -99,7 +103,7 @@ export function SiteFooter() {
 
         <div className="text-background/60 mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 text-sm sm:px-6">
           <p>
-            © {new Date().getFullYear()} zéleń · {shop.address}
+            © {new Date().getFullYear()} zéleń · {shopCopy('address')}
           </p>
           <BackToTop />
         </div>

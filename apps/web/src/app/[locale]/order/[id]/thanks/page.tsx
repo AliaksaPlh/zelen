@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ComponentType } from 'react';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,16 +14,21 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { ClearCartOnce } from '@/features/checkout/clear-cart-once';
 import {
   formatOrderDate,
-  fulfillmentLabel,
-  intervalLabel,
+  isDeliveryInterval,
 } from '@/features/checkout/fulfillment-options';
 import { getOrder } from '@/server/orders/orders.service';
-import { paymentMethods } from '@/shared/config/payment';
+import { getProductById } from '@/server/catalog/catalog.service';
+import {
+  paymentMethodIds,
+  type PaymentMethodId,
+} from '@/shared/config/payment';
+import { asLocale } from '@/shared/i18n/locales';
 import { riseIn } from '@/shared/lib/rise-in';
 import {
   fulfillmentNeedsAddress,
   fulfillmentNeedsInterval,
 } from '@/shared/schemas/checkout';
+
 export const dynamic = 'force-dynamic';
 
 type ThanksPageProps = {
@@ -30,27 +36,27 @@ type ThanksPageProps = {
 };
 
 const paymentIcons: Record<
-  (typeof paymentMethods)[number],
+  PaymentMethodId,
   ComponentType<{ className?: string }>
 > = {
-  'VISA, Mastercard, Белкарт, МИР': CardIcon,
-  ЕРИП: ReceiptIcon,
-  Наличными: CashIcon,
+  card: CardIcon,
+  erip: ReceiptIcon,
+  cash: CashIcon,
 };
 
 export async function generateMetadata({
   params,
 }: ThanksPageProps): Promise<Metadata> {
   const { id } = await params;
+  const t = await getTranslations('meta');
   const order = await getOrder(id);
   if (!order) {
-    return { title: 'Заявка не найдена' };
+    return { title: t('thanksMissingTitle') };
   }
 
   return {
-    title: `Заявка № ${order.id}`,
-    description:
-      'Магазин получил заявку. Оплата откроется после подтверждения заказа.',
+    title: t('thanksTitle', { id: order.id }),
+    description: t('thanksDescription'),
   };
 }
 
@@ -59,11 +65,18 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
   const order = await getOrder(id);
   if (!order) notFound();
 
+  const locale = asLocale(await getLocale());
+  const t = await getTranslations('thanks');
+  const common = await getTranslations('common');
+  const fulfillment = await getTranslations('fulfillment');
+  const intervals = await getTranslations('intervals');
+  const payment = await getTranslations('payment');
   const { customer } = order;
   const when = [
-    formatOrderDate(customer.date) ?? customer.date,
-    fulfillmentNeedsInterval(customer.fulfillment)
-      ? intervalLabel(customer.interval)
+    formatOrderDate(customer.date, locale) ?? customer.date,
+    fulfillmentNeedsInterval(customer.fulfillment) &&
+    isDeliveryInterval(customer.interval)
+      ? intervals(customer.interval)
       : undefined,
   ]
     .filter(Boolean)
@@ -94,11 +107,8 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
           </svg>
         </span>
         <div>
-          <SectionHeading as="h1">Заявка принята</SectionHeading>
-          <p className="mt-2">
-            Магазин получил заявку № {order.id}. Мы свяжемся с вами, чтобы
-            подтвердить заказ.
-          </p>
+          <SectionHeading as="h1">{t('title')}</SectionHeading>
+          <p className="mt-2">{t('lead', { id: order.id })}</p>
         </div>
       </div>
 
@@ -108,7 +118,7 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
         style={riseIn(1)}
       >
         <h2 id="thanks-order" className="font-display text-2xl font-semibold">
-          Ваш заказ
+          {t('yours')}
         </h2>
         <ul className="flex flex-col gap-3">
           {order.items.map((item) => (
@@ -117,7 +127,9 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
               className="flex items-baseline justify-between gap-3"
             >
               <span className="min-w-0">
-                <span className="font-medium">{item.title}</span>
+                <span className="font-medium">
+                  {getProductById(item.productId, locale)?.title ?? item.title}
+                </span>
                 <span className="text-ink/70"> × {item.quantity}</span>
               </span>
               <Price
@@ -129,33 +141,31 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
         </ul>
         <dl className="border-brand-purple/30 flex flex-col gap-2 border-t border-dashed pt-4 text-sm">
           <Detail
-            label="Получение"
-            value={fulfillmentLabel(customer.fulfillment)}
+            label={t('receiving')}
+            value={fulfillment(customer.fulfillment)}
           />
           {fulfillmentNeedsAddress(customer.fulfillment) ? (
-            <Detail label="Адрес" value={customer.address} />
+            <Detail label={t('address')} value={customer.address} />
           ) : null}
-          <Detail label="Дата" value={when} />
+          <Detail label={t('date')} value={when} />
           {customer.gift ? (
             <Detail
-              label="Получатель"
+              label={t('recipient')}
               value={`${customer.recipientName}, ${customer.recipientPhone}`}
             />
           ) : null}
           {customer.postcard !== '' ? (
-            <Detail label="Открытка" value={customer.postcard} />
+            <Detail label={t('postcard')} value={customer.postcard} />
           ) : null}
         </dl>
         <div className="border-brand-purple/30 flex items-baseline justify-between gap-3 border-t border-dashed pt-4">
-          <span className="text-lg">Итого</span>
+          <span className="text-lg">{common('total')}</span>
           <Price
             kopecks={order.total}
             className="font-display text-brand-purple text-2xl"
           />
         </div>
-        <p className="text-ink/70 -mt-2 text-sm">
-          Стоимость доставки в сумму не входит.
-        </p>
+        <p className="text-ink/70 -mt-2 text-sm">{t('deliveryExcluded')}</p>
       </section>
 
       <section
@@ -163,9 +173,9 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
         className="rise-in flex flex-col gap-4"
         style={riseIn(2)}
       >
-        <SectionHeading id="thanks-payment">Оплата</SectionHeading>
+        <SectionHeading id="thanks-payment">{t('payTitle')}</SectionHeading>
         <ul className="grid gap-3 sm:grid-cols-3">
-          {paymentMethods.map((method) => {
+          {paymentMethodIds.map((method) => {
             const Icon = paymentIcons[method];
             return (
               <li
@@ -175,20 +185,20 @@ export default async function OrderThanksPage({ params }: ThanksPageProps) {
                 <span className="bg-brand-lime/50 text-brand-green inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-[rotate,scale] duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-8">
                   <Icon className="size-5" />
                 </span>
-                <span className="font-medium">{method}</span>
+                <span className="font-medium">{payment(method)}</span>
               </li>
             );
           })}
         </ul>
         <p className="bg-brand-purple/10 rounded-card flex items-start gap-3 p-4">
           <InfoIcon className="text-brand-purple mt-0.5 size-5 shrink-0" />
-          Оплатить заказ можно после того, как магазин его подтвердит.
+          {t('payLater')}
         </p>
       </section>
 
       <div className="rise-in" style={riseIn(3)}>
         <Button href="/catalog" arrow>
-          В каталог
+          {t('catalog')}
         </Button>
       </div>
     </div>

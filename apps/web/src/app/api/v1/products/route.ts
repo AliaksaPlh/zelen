@@ -1,4 +1,5 @@
 import { listProducts } from '@/server/catalog/catalog.service';
+import { localeFromQuery } from '@/shared/i18n/locales';
 import { apiErrorSchema } from '@/shared/schemas/api-error';
 import {
   productListFiltersSchema,
@@ -14,6 +15,17 @@ function emptyToUndefined(value: string | null) {
 
 export function GET(request: Request) {
   const url = new URL(request.url);
+  const locale = localeFromQuery(url.searchParams.get('locale'));
+  if (!locale) {
+    return Response.json(
+      apiErrorSchema.parse({
+        message: 'Invalid catalog filters',
+        code: 'invalid_filters',
+      }),
+      { status: 400 },
+    );
+  }
+
   const parsed = productListFiltersSchema.safeParse({
     category: emptyToUndefined(url.searchParams.get('category')),
     priceRange: emptyToUndefined(url.searchParams.get('priceRange')),
@@ -30,6 +42,6 @@ export function GET(request: Request) {
   }
 
   return Response.json({
-    data: productListSchema.parse(listProducts(parsed.data)),
+    data: productListSchema.parse(listProducts(parsed.data, locale)),
   });
 }

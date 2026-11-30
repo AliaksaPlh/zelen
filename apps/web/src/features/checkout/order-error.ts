@@ -1,19 +1,16 @@
 import { ApiError } from '@/api/http';
 
-const messages: Record<string, string> = {
-  product_not_found:
-    'Один из товаров больше не продаётся. Вернитесь в корзину и обновите заказ.',
-  product_unavailable:
-    'Один из товаров сейчас недоступен. Вернитесь в корзину и уберите его из заказа.',
-  duplicate_item:
-    'В заявке повторяется товар. Обновите корзину и попробуйте ещё раз.',
-};
+const keys = {
+  product_not_found: 'productNotFound',
+  product_unavailable: 'productUnavailable',
+  duplicate_item: 'duplicateItem',
+} as const;
 
-const fallback = 'Не получилось отправить заявку. Попробуйте ещё раз.';
+export type OrderErrorKey = (typeof keys)[keyof typeof keys] | 'fallback';
 
-export function orderErrorMessage(error: unknown): string {
-  if (error instanceof ApiError) {
-    return messages[error.code] ?? fallback;
+export function orderErrorKey(error: unknown): OrderErrorKey {
+  if (error instanceof ApiError && error.code in keys) {
+    return keys[error.code as keyof typeof keys];
   }
-  return fallback;
+  return 'fallback';
 }

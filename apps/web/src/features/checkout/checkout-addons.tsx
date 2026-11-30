@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import {
   useEffect,
@@ -12,6 +13,7 @@ import {
 import { fetchProducts, productKeys } from '@/api/products';
 import { Button } from '@/components/ui/button';
 import { Price } from '@/components/ui/price';
+import { asLocale } from '@/shared/i18n/locales';
 import { addProductToCart, useCartStore } from '@/stores/cart';
 import type { Product } from '@/shared/schemas/product';
 
@@ -19,9 +21,12 @@ const replaceMs = 700;
 const gap = '0.5rem';
 
 export function CheckoutAddons({ className }: { className?: string }) {
+  const t = useTranslations('addons');
+  const common = useTranslations('common');
+  const locale = asLocale(useLocale());
   const catalog = useQuery({
-    queryKey: productKeys.list(),
-    queryFn: () => fetchProducts(),
+    queryKey: productKeys.list(locale),
+    queryFn: () => fetchProducts(locale),
   });
   const items = useCartStore((state) => state.items);
   const queue = (catalog.data ?? [])
@@ -100,24 +105,24 @@ export function CheckoutAddons({ className }: { className?: string }) {
 
   return (
     <section
-      aria-label="К заказу"
+      aria-label={t('label')}
       className={['flex min-w-0 flex-col gap-4', className]
         .filter(Boolean)
         .join(' ')}
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-2xl font-semibold">К заказу</h2>
+        <h2 className="font-display text-2xl font-semibold">{t('title')}</h2>
         {slides.length > 1 ? (
           <div className="flex">
             <ArrowButton
-              label="Предыдущая"
+              label={t('previous')}
               disabled={!!leaving || atStart}
               onClick={showPrevious}
             >
               ‹
             </ArrowButton>
             <ArrowButton
-              label="Следующая"
+              label={t('next')}
               disabled={!!leaving || atEnd}
               onClick={showNext}
             >
@@ -127,16 +132,16 @@ export function CheckoutAddons({ className }: { className?: string }) {
         ) : null}
       </div>
       {catalog.isPending ? (
-        <p>Загружаем подборку.</p>
+        <p>{t('loading')}</p>
       ) : catalog.isError ? (
         <div className="flex flex-col items-start gap-3">
-          <p>Не удалось загрузить подборку.</p>
+          <p>{t('error')}</p>
           <Button variant="secondary" onClick={() => void catalog.refetch()}>
-            Повторить
+            {common('retry')}
           </Button>
         </div>
       ) : slides.length === 0 ? (
-        <p>Больше нечего добавить.</p>
+        <p>{t('empty')}</p>
       ) : (
         <div
           className="grid min-w-0 touch-pan-y overflow-hidden px-[3.25rem]"
@@ -200,6 +205,7 @@ function AddonCard({
   onShow: () => void;
   onAdd: () => void;
 }) {
+  const common = useTranslations('common');
   const image = product.images[0];
 
   return (
@@ -248,7 +254,7 @@ function AddonCard({
           onAdd();
         }}
       >
-        В корзину
+        {common('addToCart')}
       </Button>
     </article>
   );

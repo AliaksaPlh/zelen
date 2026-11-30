@@ -1,25 +1,4 @@
-import {
-  priceRangeSchema,
-  productCategorySchema,
-  type PriceRange,
-  type ProductCategory,
-} from './product';
-
-export const categoryLabels = {
-  mono: 'Монобукеты',
-  author: 'Авторские букеты',
-  gift: 'Подарки',
-  postcard: 'Открытки',
-} as const satisfies Record<ProductCategory, string>;
-
-export const priceRangeLabels = {
-  'under-100': 'до 100',
-  '100-150': '100–150',
-  '150-200': '150–200',
-  '200-250': '200–250',
-  '250-350': '250–350',
-  '350-plus': '350+',
-} as const satisfies Record<PriceRange, string>;
+import { type PriceRange } from './product';
 
 // Lower bound inclusive, upper exclusive, in kopecks.
 // 100 BYN is `100-150`. 350 BYN is `350-plus`.
@@ -34,13 +13,3 @@ export const priceRangeBounds = {
   PriceRange,
   { minKopecks: number; maxKopecks: number | null }
 >;
-
-export const categoryFilters = productCategorySchema.options.map((value) => ({
-  value,
-  label: categoryLabels[value],
-}));
-
-export const priceRangeFilters = priceRangeSchema.options.map((value) => ({
-  value,
-  label: priceRangeLabels[value],
-}));

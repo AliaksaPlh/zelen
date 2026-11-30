@@ -1,9 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { CartLink } from '@/components/layout/cart-link';
 import { FavoritesLink } from '@/components/layout/favorites-link';
 import { HeaderShell } from '@/components/layout/header-shell';
+import { LocaleSwitcher } from '@/components/layout/locale-switcher';
 import { SiteNav } from '@/components/layout/site-nav';
+import { Link } from '@/i18n/navigation';
 
 export function SiteHeader() {
   return (
@@ -26,6 +27,7 @@ export function SiteHeader() {
           <SiteNav />
           <FavoritesLink />
           <CartLink />
+          <LocaleSwitcher />
         </div>
       </div>
     </HeaderShell>

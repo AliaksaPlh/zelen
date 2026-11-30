@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { AddToCartButton } from '@/features/cart/add-to-cart-button';
 import { FavoriteButton } from '@/features/catalog/favorite-button';
@@ -10,6 +11,7 @@ import {
 } from '@/server/catalog/catalog.service';
 import { Price } from '@/components/ui/price';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { asLocale } from '@/shared/i18n/locales';
 import { riseIn } from '@/shared/lib/rise-in';
 
 const relatedCount = 3;
@@ -22,7 +24,8 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const locale = asLocale(await getLocale());
+  const product = getProductBySlug(slug, locale);
   if (!product) notFound();
 
   return {
@@ -33,10 +36,13 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const locale = asLocale(await getLocale());
+  const t = await getTranslations('catalog');
+  const common = await getTranslations('common');
+  const product = getProductBySlug(slug, locale);
   if (!product) notFound();
 
-  const related = listProducts({ category: product.category })
+  const related = listProducts({ category: product.category }, locale)
     .filter((other) => other.id !== product.id && other.isAvailable)
     .slice(0, relatedCount);
 
@@ -57,7 +63,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               className="rise-in bg-brand-purple text-background rounded-pill px-3 py-1 text-sm leading-5"
               style={riseIn(0)}
             >
-              Нет в наличии
+              {common('soldOut')}
             </p>
           )}
           <div className="rise-in" style={riseIn(1)}>
@@ -71,7 +77,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </p>
           {product.composition ? (
             <section className="rise-in flex flex-col gap-2" style={riseIn(4)}>
-              <SectionHeading>Состав</SectionHeading>
+              <SectionHeading>{t('composition')}</SectionHeading>
               <p>{product.composition}</p>
             </section>
           ) : null}
@@ -90,9 +96,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           aria-labelledby="related-title"
           className="flex flex-col gap-6"
         >
-          <SectionHeading id="related-title">
-            Вам может понравиться
-          </SectionHeading>
+          <SectionHeading id="related-title">{t('related')}</SectionHeading>
           <ProductGridReveal products={related} />
         </section>
       ) : null}
