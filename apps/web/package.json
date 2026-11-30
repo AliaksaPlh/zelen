@@ -14,6 +14,7 @@
     "@hookform/resolvers": "^7.0.9",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tanstack/react-query": "^5.108.4",
+    "@vercel/blob": "^2.9.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "next-intl": "^4.16.2",
