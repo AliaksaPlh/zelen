@@ -1,4 +1,5 @@
 import { getProductById } from '@/server/catalog/catalog.service';
+import { notifyShop } from '@/server/notifications/notify-shop';
 import { appendOrder, findOrder } from '@/server/orders/order-store';
 import {
   checkoutFormSchema,
@@ -65,13 +66,16 @@ export async function createOrder(
     throw new Error('Invalid order total');
   }
 
-  return appendOrder({
+  const order = await appendOrder({
     status: 'new',
     currency: 'BYN',
     total,
     items,
     customer: checkoutFormSchema.parse(normalizeCustomer(parsed.customer)),
   });
+  // Saved first. A missed Telegram message is retried and logged, not fatal.
+  await notifyShop(order);
+  return order;
 }
 
 export function getOrder(id: string): Promise<StoredOrder | null> {
