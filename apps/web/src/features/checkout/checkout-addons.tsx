@@ -11,6 +11,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import { Button } from '@/components/ui/button';
 import { Price } from '@/components/ui/price';
 import { asLocale } from '@/shared/i18n/locales';
@@ -231,7 +232,12 @@ function AddonCard({
             alt={image.alt}
             fill
             sizes="(min-width: 64rem) 14rem, 70vw"
-            className="pointer-events-none object-cover"
+            className={[
+              'pointer-events-none object-cover',
+              clipsPrintedMargin(image.src) ? 'scale-[1.28]' : undefined,
+            ]
+              .filter(Boolean)
+              .join(' ')}
           />
         ) : null}
       </div>

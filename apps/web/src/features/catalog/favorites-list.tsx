@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useSyncExternalStore } from 'react';
 import { fetchProducts, productKeys } from '@/api/products';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Price } from '@/components/ui/price';
@@ -114,7 +115,12 @@ export function FavoritesList() {
                       alt=""
                       fill
                       sizes="80px"
-                      className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-110"
+                      className={[
+                        'object-cover transition-transform duration-500 ease-out',
+                        clipsPrintedMargin(image.src)
+                          ? 'scale-[1.28] motion-safe:group-hover:scale-[1.38]'
+                          : 'motion-safe:group-hover:scale-110',
+                      ].join(' ')}
                     />
                   ) : null}
                 </div>

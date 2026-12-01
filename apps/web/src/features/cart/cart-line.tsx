@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useState } from 'react';
 import { AnimatedPrice } from '@/components/ui/animated-price';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import { Price } from '@/components/ui/price';
 import { Link } from '@/i18n/navigation';
 import type { CartItem } from '@/stores/cart';
@@ -52,7 +53,12 @@ export function CartLine({
             alt=""
             fill
             sizes="96px"
-            className="object-cover"
+            className={[
+              'object-cover',
+              clipsPrintedMargin(item.image) ? 'scale-[1.28]' : undefined,
+            ]
+              .filter(Boolean)
+              .join(' ')}
           />
         ) : null}
       </div>

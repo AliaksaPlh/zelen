@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import type { PointerEvent } from 'react';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import type { ProductImage } from '@/shared/schemas/product';
 
 // Zoom origin follows the pointer through CSS variables, not React state,
@@ -32,7 +33,12 @@ export function ProductPhoto({
         fill
         priority={priority}
         sizes="(min-width: 1024px) 480px, 100vw"
-        className="photo-settle origin-[var(--zoom-x,50%)_var(--zoom-y,50%)] object-cover transition-[scale] duration-500 ease-out motion-safe:pointer-fine:group-hover:scale-[1.6]"
+        className={[
+          'photo-settle origin-[var(--zoom-x,50%)_var(--zoom-y,50%)] object-cover transition-[scale] duration-500 ease-out motion-safe:pointer-fine:group-hover:scale-[1.6]',
+          clipsPrintedMargin(image.src) ? 'scale-[1.28]' : undefined,
+        ]
+          .filter(Boolean)
+          .join(' ')}
       />
     </div>
   );

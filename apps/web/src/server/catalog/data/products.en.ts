@@ -112,6 +112,18 @@ export const englishCatalog: Record<string, EnglishProduct> = {
       'Winter arrangement of noble fir with a silver anthurium in a dark box',
     ],
   },
+  'novogodnyaya-s-foto': {
+    title: 'Holiday arrangement',
+    description: 'A conifer arrangement in a white bucket, with a photo card.',
+    composition: 'fir, juniper, cypress',
+    alts: ['Holiday conifer arrangement in a white bucket with a photo card'],
+  },
+  'novogodnyaya-s-shishkami': {
+    title: 'Holiday arrangement with pine cones',
+    description: 'A conifer arrangement with pine cones in a metal bucket.',
+    composition: 'fir, pine, juniper, pine cones',
+    alts: ['Holiday arrangement of conifer and pine cones in a metal bucket'],
+  },
   'zimnyaya-so-svechami': {
     title: 'Winter arrangement with candles',
     description:
@@ -199,5 +211,16 @@ export const englishCatalog: Record<string, EnglishProduct> = {
     title: 'Card / gift card',
     description: 'An assorted card. It reads “Love needs no occasion”.',
     alts: ['“Love needs no occasion” card with a picnic'],
+  },
+  'otkrytki-zelen': {
+    title: 'zéleń cards',
+    description:
+      'zéleń cards with short lines. We choose the design from what is in the shop.',
+    alts: [
+      'Cards reading “It all starts with you, mom” and “To someone you are just a mom”',
+      'Burgundy card reading “falling in love with you”',
+      'Cards reading “I don’t pine for you, I bloom for you” and “Happy birthday, my dear”',
+      'Cards reading “My heart is given to you” and “If only for a moment, to meet”',
+    ],
   },
 };

@@ -9,6 +9,7 @@ import { fetchProducts, productKeys } from '@/api/products';
 import { AnimatedPrice } from '@/components/ui/animated-price';
 import { Price } from '@/components/ui/price';
 import { withCatalogTitle } from '@/features/cart/cart-line';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import {
   formatOrderDate,
   isDeliveryInterval,
@@ -96,7 +97,12 @@ function SummaryLine({ item }: { item: CartItem }) {
               alt=""
               fill
               sizes="56px"
-              className="object-cover"
+              className={[
+                'object-cover',
+                clipsPrintedMargin(item.image) ? 'scale-[1.28]' : undefined,
+              ]
+                .filter(Boolean)
+                .join(' ')}
             />
           ) : null}
         </div>

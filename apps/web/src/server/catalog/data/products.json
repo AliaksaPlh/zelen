@@ -234,6 +234,42 @@
     "composition": "пихта нобилис, свечи, декоративные ветки"
   },
   {
+    "id": "prd_31",
+    "slug": "novogodnyaya-s-foto",
+    "title": "Новогодняя композиция",
+    "description": "Хвойная композиция в белом ведре с фотокарточкой.",
+    "price": 23500,
+    "currency": "BYN",
+    "category": "author",
+    "priceRange": "200-250",
+    "images": [
+      {
+        "src": "/catalog/novogodnyaya-s-foto.jpg",
+        "alt": "Новогодняя композиция из хвои в белом ведре с фотокарточкой"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "пихта, можжевельник, кипарис"
+  },
+  {
+    "id": "prd_32",
+    "slug": "novogodnyaya-s-shishkami",
+    "title": "Новогодняя композиция с шишками",
+    "description": "Хвойная композиция с шишками в металлическом ведре.",
+    "price": 14500,
+    "currency": "BYN",
+    "category": "author",
+    "priceRange": "100-150",
+    "images": [
+      {
+        "src": "/catalog/novogodnyaya-s-shishkami.jpg",
+        "alt": "Новогодняя композиция из хвои и шишек в металлическом ведре"
+      }
+    ],
+    "isAvailable": true,
+    "composition": "пихта, сосна, можжевельник, шишки"
+  },
+  {
     "id": "prd_18",
     "slug": "keramicheskaya-vaza",
     "title": "Керамическая ваза",
@@ -471,6 +507,35 @@
       {
         "src": "/catalog/otkrytka-dlya-lyubvi.jpg",
         "alt": "Открытка «Для любви не нужен повод» с пикником"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_33",
+    "slug": "otkrytki-zelen",
+    "title": "Открытки zelen",
+    "description": "Открытки zéleń с короткими фразами. Дизайн выбираем из тех, что есть в магазине.",
+    "price": 200,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytki-zelen-1.jpg",
+        "alt": "Открытки «Всё начинается с тебя, мам» и «Для кого-то ты просто мама»"
+      },
+      {
+        "src": "/catalog/otkrytki-zelen-2.jpg",
+        "alt": "Бордовая открытка «falling in love with you»"
+      },
+      {
+        "src": "/catalog/otkrytki-zelen-3.jpg",
+        "alt": "Открытки «Я по тебе не сохну, я по тебе цвету» и «С днём рождения, моя хорошая»"
+      },
+      {
+        "src": "/catalog/otkrytki-zelen-4.jpg",
+        "alt": "Открытки «Сэрцам адданы табе» и «Каб хоць на імгненне сустрэцца»"
       }
     ],
     "isAvailable": true

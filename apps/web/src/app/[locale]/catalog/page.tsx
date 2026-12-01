@@ -6,6 +6,7 @@ import { parseCatalogSearchParams } from '@/features/catalog/catalog-search';
 import { listProducts } from '@/server/catalog/catalog.service';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { asLocale } from '@/shared/i18n/locales';
+import { riseIn } from '@/shared/lib/rise-in';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('meta');
@@ -28,8 +29,12 @@ export default async function CatalogPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <CatalogTitle />
-      <CatalogBrowser initialFilters={filters} initialProducts={products} />
+      <div className="rise-in" style={riseIn(0)}>
+        <CatalogTitle />
+      </div>
+      <div className="rise-in" style={riseIn(1)}>
+        <CatalogBrowser initialFilters={filters} initialProducts={products} />
+      </div>
     </div>
   );
 }

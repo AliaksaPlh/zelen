@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { AddToCartButton } from '@/features/cart/add-to-cart-button';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import { FavoriteButton } from '@/features/catalog/favorite-button';
 import { Button } from '@/components/ui/button';
 import { ArrowIcon } from '@/components/ui/line-icons';
@@ -74,7 +75,12 @@ export function ProductPreview({
                 alt={image.alt}
                 fill
                 sizes="(min-width: 48rem) 28rem, 100vw"
-                className="preview-photo object-cover"
+                className={[
+                  'preview-photo object-cover',
+                  clipsPrintedMargin(image.src) ? 'scale-[1.28]' : undefined,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               />
             ) : null}
             {several ? (
@@ -116,7 +122,14 @@ export function ProductPreview({
                       alt=""
                       fill
                       sizes="64px"
-                      className="object-cover"
+                      className={[
+                        'object-cover',
+                        clipsPrintedMargin(item.src)
+                          ? 'scale-[1.28]'
+                          : undefined,
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
                     />
                   </button>
                 </li>

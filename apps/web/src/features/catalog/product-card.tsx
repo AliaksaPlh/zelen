@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Price } from '@/components/ui/price';
 import { Link } from '@/i18n/navigation';
+import { clipsPrintedMargin } from '@/features/catalog/postcard-frame';
 import { isModifiedClick } from '@/shared/lib/is-modified-click';
 import type { Product } from '@/shared/schemas/product';
 
@@ -42,7 +43,10 @@ export function ProductCard({
               priority={priority}
               sizes="(min-width: 1024px) 300px, 50vw"
               className={[
-                'object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105',
+                'object-cover transition-transform duration-700 ease-out',
+                clipsPrintedMargin(image.src)
+                  ? 'scale-[1.28] motion-safe:group-hover:scale-[1.34]'
+                  : 'motion-safe:group-hover:scale-105',
                 product.isAvailable ? undefined : 'grayscale',
               ]
                 .filter(Boolean)
