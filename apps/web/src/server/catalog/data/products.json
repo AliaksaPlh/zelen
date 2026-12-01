@@ -287,5 +287,192 @@
       }
     ],
     "isAvailable": true
+  },
+  {
+    "id": "prd_20",
+    "slug": "otkrytka-happy-birthday-tort",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Happy Birthday», на фото торт с бенгальским огнём.",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-happy-birthday-tort.jpg",
+        "alt": "Открытка Happy Birthday: торт с клубникой и бенгальский огонь"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_21",
+    "slug": "otkrytka-s-lyubovyu",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «С любовью».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-s-lyubovyu.jpg",
+        "alt": "Открытка «С любовью»: клубничные тарты на столе"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_22",
+    "slug": "otkrytka-happy-birthday-kruzhevo",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Happy Birthday», на фото кусочки торта на кружеве.",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-happy-birthday-kruzhevo.jpg",
+        "alt": "Открытка Happy Birthday: кусочки торта на тарелке и кружево"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_23",
+    "slug": "otkrytka-ot-vsego-serdtsa",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Поздравляю от всего сердца».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-ot-vsego-serdtsa.jpg",
+        "alt": "Открытка «Поздравляю от всего сердца» на фоне розовых цветов"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_24",
+    "slug": "otkrytka-happy-birthday-svechi",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На свечах торта написано Happy Birthday.",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-happy-birthday-svechi.jpg",
+        "alt": "Открытка с тортом и свечами, на которых написано Happy Birthday"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_25",
+    "slug": "otkrytka-lyubimoy-mame-ranunkulyusy",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Любимой маме», на фото розовые ранункулюсы.",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-lyubimoy-mame-ranunkulyusy.jpg",
+        "alt": "Открытка «Любимой маме» с розовыми ранункулюсами"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_26",
+    "slug": "otkrytka-lyubimoy-mame-piony",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Любимой маме», на фото белые пионы.",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-lyubimoy-mame-piony.jpg",
+        "alt": "Открытка «Любимой маме» с белыми пионами в кувшине"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_27",
+    "slug": "otkrytka-with-love",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «with love».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-with-love.jpg",
+        "alt": "Открытка with love с персиковыми и розовыми ранункулюсами"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_28",
+    "slug": "otkrytka-pozdravlyaem",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Поздравляем».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-pozdravlyaem.jpg",
+        "alt": "Открытка «Поздравляем» с белыми и оранжевыми ранункулюсами"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_29",
+    "slug": "otkrytka-slushay-svoe-serdtse",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Слушай своё сердце».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-slushay-svoe-serdtse.jpg",
+        "alt": "Открытка «Слушай своё сердце» с блокнотом на белой ткани"
+      }
+    ],
+    "isAvailable": true
+  },
+  {
+    "id": "prd_30",
+    "slug": "otkrytka-dlya-lyubvi",
+    "title": "Открытка / gift card",
+    "description": "Открытка в ассортименте. На ней написано «Для любви не нужен повод».",
+    "price": 300,
+    "currency": "BYN",
+    "category": "postcard",
+    "priceRange": "under-100",
+    "images": [
+      {
+        "src": "/catalog/otkrytka-dlya-lyubvi.jpg",
+        "alt": "Открытка «Для любви не нужен повод» с пикником"
+      }
+    ],
+    "isAvailable": true
   }
 ]

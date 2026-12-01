@@ -140,4 +140,64 @@ export const englishCatalog: Record<string, EnglishProduct> = {
       'Cards reading “Happy Birthday”, “With love”, and “Do what your heart asks”',
     ],
   },
+  'otkrytka-happy-birthday-tort': {
+    title: 'Card / gift card',
+    description:
+      'An assorted card. It reads “Happy Birthday”, with a cake and a sparkler.',
+    alts: ['Happy Birthday card: a strawberry cake and a sparkler'],
+  },
+  'otkrytka-s-lyubovyu': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “With love”.',
+    alts: ['“With love” card: strawberry tarts on a table'],
+  },
+  'otkrytka-happy-birthday-kruzhevo': {
+    title: 'Card / gift card',
+    description:
+      'An assorted card. It reads “Happy Birthday”, with slices of cake on lace.',
+    alts: ['Happy Birthday card: cake slices on a plate and lace'],
+  },
+  'otkrytka-ot-vsego-serdtsa': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “Congratulations from the heart”.',
+    alts: ['“Congratulations from the heart” card against pink flowers'],
+  },
+  'otkrytka-happy-birthday-svechi': {
+    title: 'Card / gift card',
+    description:
+      'An assorted card. The candles on the cake spell Happy Birthday.',
+    alts: ['Card with a cake and candles spelling Happy Birthday'],
+  },
+  'otkrytka-lyubimoy-mame-ranunkulyusy': {
+    title: 'Card / gift card',
+    description:
+      'An assorted card. It reads “For a beloved mom”, with pink ranunculus.',
+    alts: ['“For a beloved mom” card with pink ranunculus'],
+  },
+  'otkrytka-lyubimoy-mame-piony': {
+    title: 'Card / gift card',
+    description:
+      'An assorted card. It reads “For a beloved mom”, with white peonies.',
+    alts: ['“For a beloved mom” card with white peonies in a jug'],
+  },
+  'otkrytka-with-love': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “with love”.',
+    alts: ['“with love” card with peach and pink ranunculus'],
+  },
+  'otkrytka-pozdravlyaem': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “Congratulations”.',
+    alts: ['“Congratulations” card with white and orange ranunculus'],
+  },
+  'otkrytka-slushay-svoe-serdtse': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “Listen to your heart”.',
+    alts: ['“Listen to your heart” card with a notebook on white fabric'],
+  },
+  'otkrytka-dlya-lyubvi': {
+    title: 'Card / gift card',
+    description: 'An assorted card. It reads “Love needs no occasion”.',
+    alts: ['“Love needs no occasion” card with a picnic'],
+  },
 };
