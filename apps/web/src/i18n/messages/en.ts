@@ -197,12 +197,12 @@ export const en: Messages = {
     deliveryExcluded: 'Delivery is not included in the total.',
     errors: {
       name: 'Enter a name',
-      phone: 'Enter a phone number',
+      phone: 'Check the phone number',
       address: 'Enter a delivery address',
       date: 'Choose a date',
       interval: 'Choose a time window',
       recipientName: 'Enter the recipient’s name',
-      recipientPhone: 'Enter the recipient’s phone',
+      recipientPhone: 'Check the phone number',
     },
     orderErrors: {
       productNotFound:

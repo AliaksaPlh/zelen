@@ -27,6 +27,7 @@ import {
   deliveryIntervals,
   fulfillmentNeedsAddress,
   fulfillmentNeedsInterval,
+  internationalPhoneSchema,
   type CheckoutFormValues,
   type Fulfillment,
 } from '@/shared/schemas/checkout';
@@ -95,6 +96,8 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
     register,
     handleSubmit,
     getValues,
+    setError,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormValues>({
     defaultValues: initial,
@@ -128,6 +131,19 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
     const registration = register(name);
     return {
       ...registration,
+      onBlur: async (event) => {
+        await registration.onBlur(event);
+        if (name !== 'phone' && name !== 'recipientPhone') return;
+        if (name === 'recipientPhone' && !getValues('gift')) return;
+        const parsed = internationalPhoneSchema.safeParse(event.target.value);
+        if (parsed.success) clearErrors(name);
+        else {
+          setError(name, {
+            type: 'custom',
+            message: name === 'phone' ? 'phone' : 'recipientPhone',
+          });
+        }
+      },
       onChange: async (event) => {
         await registration.onChange(event);
         patch(toDraft(getValues()));
@@ -343,6 +359,7 @@ function CheckoutFields({ initial }: { initial: CheckoutDraft }) {
                   label={t('recipientPhone')}
                   type="tel"
                   autoComplete="tel"
+                  placeholder="+375 29 123-45-67"
                   error={fieldError(errorsCopy, errors.recipientPhone?.message)}
                   registration={field('recipientPhone')}
                 />

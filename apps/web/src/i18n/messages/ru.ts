@@ -197,12 +197,12 @@ export const ru = {
     deliveryExcluded: 'Стоимость доставки в сумму не входит.',
     errors: {
       name: 'Укажите имя',
-      phone: 'Укажите номер телефона',
+      phone: 'Проверьте номер телефона',
       address: 'Укажите адрес доставки',
       date: 'Укажите дату',
       interval: 'Выберите интервал',
       recipientName: 'Укажите имя получателя',
-      recipientPhone: 'Укажите телефон получателя',
+      recipientPhone: 'Проверьте номер телефона',
     },
     orderErrors: {
       productNotFound:

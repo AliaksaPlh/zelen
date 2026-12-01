@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { checkoutFormSchema } from '@/shared/schemas/checkout';
+import {
+  checkoutFormSchema,
+  storedCustomerSchema,
+} from '@/shared/schemas/checkout';
 
 // Client sends product id and quantity. The server reads prices from the catalog.
 export const createOrderItemSchema = z.strictObject({
@@ -60,7 +63,7 @@ export const storedOrderSchema = z
     total: z.int().positive(),
     createdAt: z.iso.datetime(),
     items: z.array(orderLineSchema).min(1).max(30),
-    customer: checkoutFormSchema,
+    customer: storedCustomerSchema,
   })
   .superRefine((order, ctx) => {
     const sum = order.items.reduce(
